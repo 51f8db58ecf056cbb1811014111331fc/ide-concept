@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center">Concept for a traditional IDE with an agent built in.</p>
+<p align="center">(Concept) An agentic IDE that's still comfortable to code in.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-concept-1F6FC4" alt="Status: concept">

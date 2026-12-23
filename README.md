@@ -21,8 +21,6 @@
 
 Traditional IDEs have agents as extensions. ADEs (agentic development environments) are built around the chat. You can still open and edit files in them, but it's uncomfortable. This prototype explores how to keep the features of an ADE in an IDE that's still comfortable to code in.
 
-The recordings are from a mock with a made-up todo app.
-
 ## Features
 
 <table>

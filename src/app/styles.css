@@ -1,0 +1,239 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-panel: var(--panel);
+  --color-titlebar: var(--titlebar);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-selected: var(--selected);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--border-strong);
+  --color-ring: var(--ring);
+  --color-user-bubble: var(--user-bubble);
+  --color-code: var(--code);
+  --color-added: var(--added);
+  --color-modified: var(--modified);
+  --color-deleted: var(--deleted);
+  --color-vc-added: var(--vc-added);
+  --color-vc-modified: var(--vc-modified);
+  --color-vc-deleted: var(--vc-deleted);
+  --color-info: var(--info);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-line-number: var(--line-number);
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-code);
+  --font-serif: var(--font-prose);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --shadow-sm: var(--shadow-L1);
+  --shadow: var(--shadow-L2);
+  --shadow-md: var(--shadow-L2);
+  --shadow-lg: var(--shadow-L3);
+  --shadow-xl: var(--shadow-L4);
+  --shadow-2xl: var(--shadow-L4);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: rgb(20 20 20);
+  --foreground: rgb(255 255 255 / 0.9);
+  --panel: rgb(25 25 25);
+  --titlebar: rgb(25 25 25);
+  --card: rgb(31 31 31);
+  --popover: rgb(31 31 31);
+  --muted: rgb(255 255 255 / 0.03);
+  --muted-foreground: rgb(255 255 255 / 0.52);
+  --accent: rgb(255 255 255 / 0.05);
+  --selected: rgb(255 255 255 / 0.08);
+  --primary: rgb(68 137 255);
+  --primary-foreground: rgb(255 255 255);
+  --border: rgb(255 255 255 / 0.04);
+  --border-strong: rgb(255 255 255 / 0.08);
+  --ring: rgb(255 255 255 / 0.35);
+  --user-bubble: rgb(255 255 255 / 0.05);
+  --code: rgb(25 25 25);
+  --added: rgb(0 236 126);
+  --modified: rgb(245 142 58);
+  --deleted: rgb(245 59 58);
+  --vc-added: rgb(0 236 126);
+  --vc-modified: rgb(245 142 58);
+  --vc-deleted: rgb(245 59 58);
+  --info: rgb(51 125 244);
+  --warning: rgb(245 142 58);
+  --success: rgb(0 236 126);
+  --danger: rgb(245 59 58);
+  --line-number: rgb(255 255 255 / 0.4);
+  --shadow-L1: 0px 1px 2px 0px rgb(0 0 0 / 0.2);
+  --shadow-L2: 0px 1px 3px 0px rgb(0 0 0 / 0.25), 0px 1px 2px 0px #0000000f;
+  --shadow-L3: 0px 10px 15px -3px #000000a3;
+  --shadow-L4: 0px 25px 50px -12px rgb(0 0 0 / 0.5);
+  --syn-keyword: #b477cf;
+  --syn-string: #a1c181;
+  --syn-comment: #5d636f;
+  --syn-function: #73ade9;
+  --syn-type: #6eb4bf;
+  --syn-number: #bf956a;
+  --syn-text: #dce0e5;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-prose: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-code: 'IBM Plex Mono', ui-monospace, monospace;
+  --desk: #0b0b0b;
+  color-scheme: dark;
+}
+
+:root.light {
+  --background: rgb(252 252 252);
+  --foreground: rgb(25 25 25);
+  --panel: rgb(248 248 248);
+  --titlebar: rgb(248 248 248);
+  --card: rgb(255 255 255);
+  --popover: rgb(255 255 255);
+  --muted: rgb(0 0 0 / 0.04);
+  --muted-foreground: rgb(25 25 25 / 0.56);
+  --accent: rgb(0 0 0 / 0.06);
+  --selected: rgb(0 0 0 / 0.08);
+  --primary: rgb(49 124 255);
+  --primary-foreground: rgb(255 255 255);
+  --border: rgb(0 0 0 / 0.06);
+  --border-strong: rgb(0 0 0 / 0.08);
+  --ring: rgb(0 0 0 / 0.3);
+  --user-bubble: rgb(0 0 0 / 0.06);
+  --code: rgb(248 248 248);
+  --added: rgb(0 165 88);
+  --modified: rgb(245 142 58);
+  --deleted: rgb(245 59 58);
+  --vc-added: rgb(0 165 88);
+  --vc-modified: rgb(245 142 58);
+  --vc-deleted: rgb(245 59 58);
+  --info: rgb(51 125 244);
+  --warning: rgb(245 142 58);
+  --success: rgb(0 165 88);
+  --danger: rgb(245 59 58);
+  --line-number: rgb(25 25 25 / 0.4);
+  --shadow-L1: 0px 1px 2px 0px rgb(0 0 0 / 0.05);
+  --shadow-L2: 0px 1px 3px 0px rgb(0 0 0 / 0.06), 0px 1px 2px 0px #0000000f;
+  --shadow-L3: 0px 10px 15px -3px #0000000f;
+  --shadow-L4: 0px 25px 50px -12px rgb(0 0 0 / 0.25);
+  --desk: #e4e4e4;
+  --syn-keyword: #a626a4;
+  --syn-string: #3f8f3d;
+  --syn-comment: #8e8f96;
+  --syn-function: #3267d6;
+  --syn-type: #0f7a9e;
+  --syn-number: #986801;
+  --syn-text: #383a42;
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  :focus-visible {
+    outline-color: var(--ring);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 28%, transparent);
+  }
+}
+
+body {
+  @apply bg-background text-foreground font-sans antialiased;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.59;
+  overflow: hidden;
+}
+
+.syn-k {
+  color: var(--syn-keyword);
+}
+.syn-s {
+  color: var(--syn-string);
+}
+.syn-c {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+.syn-f {
+  color: var(--syn-function);
+}
+.syn-t {
+  color: var(--syn-type);
+}
+.syn-n {
+  color: var(--syn-number);
+}
+.syn-x {
+  color: var(--syn-text);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted-foreground) 35%, transparent) transparent;
+}
+
+.logo-loop {
+  animation: logo-loop 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes logo-loop {
+  0%,
+  25%,
+  100% {
+    d: path('M4 8a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM12 8a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z');
+  }
+  50%,
+  70% {
+    d: path('M0 8a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM16 8a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z');
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-loop {
+    animation: none;
+  }
+}
+
+.search-palette {
+  animation: search-in 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes search-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-palette {
+    animation: none;
+  }
+}

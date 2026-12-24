@@ -94,12 +94,3 @@ Traditional IDEs have agents as extensions. ADEs (agentic development environmen
 </td>
 </tr>
 </table>
-
----
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media/logo-dark.webp">
-    <img src="media/logo-light.webp" alt="Gloopi" width="68">
-  </picture>
-</p>

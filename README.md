@@ -1,6 +1,3 @@
-> [!NOTE]
-> This is a work in progress demo. Watch this repository to follow the progress, or [join the Discord](https://discord.gg/2agv2m55T).
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="media/logo-dark.webp">
@@ -116,12 +113,6 @@ The model is routed automatically by task complexity and token use, or you can s
     <source media="(prefers-color-scheme: dark)" srcset="media/logo-dark.webp">
     <img src="media/logo-light.webp" alt="concept-c91e" width="60">
   </picture>
-</p>
-
-<p align="center">
-  <a href="../../issues/new">Report a bug</a> ·
-  <a href="../../issues/new">Request a feature</a> ·
-  <a href="https://discord.gg/2agv2m55T">Discord</a>
 </p>
 
 <p align="center">Released under <a href="LICENSE">GPL-3.0</a>.</p>

@@ -5,13 +5,12 @@ use rune_kit::Kit;
 
 pub use kit::kit;
 
-const WINDOW_TINT: [f32; 2] = [0.84, 0.6];
+const WINDOW_TINT: f32 = 0.95;
 
 pub fn window(is_dark: bool) -> El {
-    let tint = rune_theme_opencode::kit(is_dark).c.bg_deep;
+    let color = if is_dark { rune_theme_opencode::kit(true).c.bg_deep } else { Color::WHITE };
     let material = MaterialParams::new().macos_material(MacVisualEffectMaterial::Sidebar);
-
-    let tint = whole_window().fill(tint.alpha(see_through(WINDOW_TINT, is_dark)));
+    let tint = whole_window().fill(color.alpha(WINDOW_TINT));
 
     whole_window().system_material_with(SystemMaterial::Popover, material).child(tint)
 }
@@ -53,8 +52,4 @@ fn whole_window() -> El {
 
 fn rim(view: El, kit: &Kit) -> El {
     view.border_gradient(1.0, kit.c.border_base, kit.c.border_muted)
-}
-
-fn see_through(amounts: [f32; 2], is_dark: bool) -> f32 {
-    amounts[usize::from(!is_dark)]
 }

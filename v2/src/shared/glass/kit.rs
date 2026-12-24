@@ -3,16 +3,14 @@ use std::sync::OnceLock;
 use rune::Color;
 use rune_kit::{DialogMetrics, Kit, PopoverMetrics, PopupBackdrop, SegmentedLook};
 
-use super::see_through;
-
 const NO_BLUR: f32 = 0.0;
-const CARD: [f32; 2] = [0.82, 0.8];
-const DARK_CARD: u8 = 30;
+const CARD_OPACITY: f32 = 0.82;
 const CARD_RADIUS: f32 = 14.0;
 const POPUP_RADIUS: f32 = 10.0;
 const PICKED: f32 = 0.18;
 
 struct Glass {
+    card: u8,
     ink: Color,
     layers: [f32; 4],
     borders: [f32; 3],
@@ -27,6 +25,7 @@ impl Glass {
     fn of(is_dark: bool) -> Self {
         if is_dark {
             Self {
+                card: 30,
                 ink: Color::WHITE,
                 layers: [0.055, 0.085, 0.12, 0.16],
                 borders: [0.07, 0.12, 0.2],
@@ -38,6 +37,7 @@ impl Glass {
             }
         } else {
             Self {
+                card: 243,
                 ink: Color::BLACK,
                 layers: [0.03, 0.05, 0.075, 0.1],
                 borders: [0.07, 0.1, 0.18],
@@ -65,7 +65,7 @@ fn build(is_dark: bool) -> Kit {
     let rim = ink(glass.borders[1]);
 
     kit.c.bg_deep = Color::TRANSPARENT;
-    kit.c.bg_base = card_color(solid, is_dark).alpha(see_through(CARD, is_dark));
+    kit.c.bg_base = Color::srgb_u8(glass.card, glass.card, glass.card).alpha(CARD_OPACITY);
     [kit.c.layer_01, kit.c.layer_02, kit.c.layer_03, kit.c.layer_04] = glass.layers.map(ink);
     [kit.c.border_muted, kit.c.border_base, kit.c.border_strong] = glass.borders.map(ink);
     [kit.c.text_muted, kit.c.text_faint] = glass.texts.map(ink);
@@ -97,8 +97,4 @@ fn build(is_dark: bool) -> Kit {
     });
 
     kit
-}
-
-fn card_color(solid: &Kit, is_dark: bool) -> Color {
-    if is_dark { Color::srgb_u8(DARK_CARD, DARK_CARD, DARK_CARD) } else { solid.c.bg_base }
 }

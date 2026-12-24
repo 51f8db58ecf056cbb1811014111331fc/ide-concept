@@ -16,7 +16,7 @@
   <img src="media/hero.webp" width="100%" alt="Video of the main features">
 </p>
 
-Traditional IDEs have agents as extensions. ADEs (agentic development environments) are built around the chat. You can still open and edit files in them, but it's uncomfortable. This prototype explores how to keep the features of an ADE in an IDE that's still comfortable to code in.
+Traditional IDEs have agents as extensions. ADEs (agentic development environments) are built around the chat. You can still open and edit files in them, but it's uncomfortable. Twinberry explores how to keep the features of an ADE in an IDE that's still comfortable to code in.
 
 ## Features
 

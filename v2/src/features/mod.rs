@@ -1,0 +1,12 @@
+pub mod activity;
+pub mod agents;
+pub mod chat;
+pub mod editor;
+pub mod explorer;
+pub mod git;
+pub mod review;
+pub mod search;
+pub mod settings;
+pub mod start;
+pub mod terminal;
+pub mod title_bar;

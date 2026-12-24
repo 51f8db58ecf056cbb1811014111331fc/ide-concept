@@ -1,5 +1,6 @@
+import { animate } from '@/shared/lib/animate'
 import { cn } from '@/shared/lib/cn'
-import { circlingPath, joiningPath, RESTING_PATH, settlingPath } from '@/shared/ui/logoMotion'
+import { introEyes, restingEyes, SETTLE_SECONDS, workingEyes } from '@/shared/ui/logoMotion'
 import { type Ref, useEffect, useRef } from 'react'
 
 interface LogoProps {
@@ -7,52 +8,52 @@ interface LogoProps {
   className?: string
 }
 
-export function Logo({ size = 26, className, pathRef }: LogoProps & { pathRef?: Ref<SVGPathElement> }) {
+export function Logo({ size = 26, className, eyesRef }: LogoProps & { eyesRef?: Ref<SVGGElement> }) {
   return (
     <svg
       width={size}
       height={(size * 2) / 3}
-      viewBox="0 0 24 16"
+      viewBox="-0.9 -0.6 1.8 1.2"
       fill="currentColor"
-      fillRule="evenodd"
-      className={className}
+      className={cn('overflow-visible', className)}
       aria-hidden="true"
     >
-      <path ref={pathRef} d={RESTING_PATH} />
+      <g ref={eyesRef}>
+        {restingEyes.map((transform) => (
+          <circle key={transform} r={1} transform={transform} />
+        ))}
+      </g>
     </svg>
   )
 }
 
-function animate(path: SVGPathElement | null, pathAt: (seconds: number) => string) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  let startedAt: number | undefined
-  let request = requestAnimationFrame(function move(now) {
-    startedAt ??= now
-    path?.setAttribute('d', pathAt((now - startedAt) / 1000))
-    request = requestAnimationFrame(move)
-  })
-  return () => cancelAnimationFrame(request)
+function moveEyes(eyes: SVGGElement | null, transforms: string[]) {
+  transforms.forEach((transform, index) => eyes?.children[index].setAttribute('transform', transform))
 }
 
-export function JoiningLogo({ className, ...props }: LogoProps) {
-  const pathRef = useRef<SVGPathElement>(null)
-  useEffect(() => animate(pathRef.current, joiningPath), [])
-  return <Logo {...props} pathRef={pathRef} className={cn('overflow-visible', className)} />
+export function IntroLogo(props: LogoProps) {
+  const eyesRef = useRef<SVGGElement>(null)
+  useEffect(() => animate((seconds) => moveEyes(eyesRef.current, introEyes(seconds))), [])
+  return <Logo {...props} eyesRef={eyesRef} />
 }
 
-export function WorkingLogo({ working, className, ...props }: LogoProps & { working: boolean }) {
-  const pathRef = useRef<SVGPathElement>(null)
-  const circledSeconds = useRef(0)
+export function WorkingLogo({ working, ...props }: LogoProps & { working: boolean }) {
+  const eyesRef = useRef<SVGGElement>(null)
+  const workedSeconds = useRef(0)
 
   useEffect(() => {
     if (working)
-      return animate(pathRef.current, (seconds) => {
-        circledSeconds.current = seconds
-        return circlingPath(seconds)
+      return animate((seconds) => {
+        workedSeconds.current = seconds
+        moveEyes(eyesRef.current, workingEyes(seconds))
       })
-    if (circledSeconds.current)
-      return animate(pathRef.current, (seconds) => settlingPath(circledSeconds.current, seconds))
+    const stoppedAt = workedSeconds.current
+    if (stoppedAt)
+      return animate(
+        (seconds) => moveEyes(eyesRef.current, workingEyes(stoppedAt + seconds, stoppedAt)),
+        SETTLE_SECONDS,
+      )
   }, [working])
 
-  return <Logo {...props} pathRef={pathRef} className={cn('overflow-visible', className)} />
+  return <Logo {...props} eyesRef={eyesRef} />
 }

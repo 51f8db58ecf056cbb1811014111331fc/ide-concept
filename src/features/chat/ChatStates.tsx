@@ -1,7 +1,7 @@
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { uiActions } from '@/app/uiSlice'
 import { Button } from '@/shared/ui/Button'
-import { JoiningLogo, Logo, WorkingLogo } from '@/shared/ui/Logo'
+import { IntroLogo, Logo, WorkingLogo } from '@/shared/ui/Logo'
 import { Cpu, RefreshCw } from 'lucide-react'
 import type * as React from 'react'
 
@@ -63,7 +63,7 @@ export function ModelGoneState() {
 export function EmptyState() {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-4 px-6 pb-10 text-center">
-      <JoiningLogo size={64} className="my-4 text-primary" />
+      <IntroLogo size={64} className="my-4 text-primary" />
       <div className="flex flex-col gap-1">
         <span className="text-[17px] font-semibold">What should we work on?</span>
         <span className="text-[13.5px] text-muted-foreground">todo-app · mark-done</span>

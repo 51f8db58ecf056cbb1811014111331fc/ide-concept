@@ -62,6 +62,13 @@ function ChatContent({ running }: { running: boolean }) {
   if (modelStatus === 'gone') return <ModelGoneState />
   if (session?.empty) return <EmptyState />
   if (session?.log)
-    return <MessageLog log={session.log} thinking={running && session.thinkingTicks !== undefined} />
+    return (
+      <MessageLog
+        key={session.id}
+        log={session.log}
+        running={running}
+        thinking={running && session.thinkingTicks !== undefined}
+      />
+    )
   return <ExampleChat />
 }

@@ -1,7 +1,7 @@
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { uiActions } from '@/app/uiSlice'
 import { Button } from '@/shared/ui/Button'
-import { CirclingLogo, JoiningLogo, Logo } from '@/shared/ui/Logo'
+import { JoiningLogo, Logo, WorkingLogo } from '@/shared/ui/Logo'
 import { Cpu, RefreshCw } from 'lucide-react'
 import type * as React from 'react'
 
@@ -19,7 +19,7 @@ function CenteredState({
       {muted ? (
         <Logo size={42} className="text-muted-foreground" />
       ) : (
-        <CirclingLogo size={42} className="my-3 text-primary" />
+        <WorkingLogo working size={42} className="my-3 text-primary" />
       )}
       <span className="text-[15px] font-semibold">{title}</span>
       {children}

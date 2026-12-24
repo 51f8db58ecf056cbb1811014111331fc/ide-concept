@@ -8,7 +8,8 @@ const DAMPING = 3.1
 const STIFFNESS = 9
 const MOVE_SECONDS = 3
 const REST_SECONDS = 4
-const TURN_SECONDS = 1.2
+const SETTLE_SECONDS = 1.5
+const CIRCLING_SPEED = (2 * Math.PI) / 1.2
 const SPEED_UP_SECONDS = 0.8
 
 function ease(time: number, from: number, to: number) {
@@ -49,12 +50,30 @@ export function joiningPath(seconds: number) {
   return bubbles(RADIUS * offset, RADIUS * size, 2 * Math.PI * ease(time, 0.2, 1.75))
 }
 
+function circledAngle(seconds: number) {
+  const speedUp = Math.min(seconds, SPEED_UP_SECONDS)
+  return CIRCLING_SPEED * (speedUp ** 2 / (2 * SPEED_UP_SECONDS) + seconds - speedUp)
+}
+
 export function circlingPath(seconds: number) {
   const offset = RESTING_OFFSET + EXTRA_OFFSET * parted(seconds)
   const size = 1 - SHRINK * shrunk(seconds)
-  const speedUp = Math.min(seconds, SPEED_UP_SECONDS)
-  const turns = (speedUp ** 2 / (2 * SPEED_UP_SECONDS) + seconds - speedUp) / TURN_SECONDS
-  return bubbles(RADIUS * offset, RADIUS * size, 2 * Math.PI * turns)
+  return bubbles(RADIUS * offset, RADIUS * size, circledAngle(seconds))
+}
+
+export function settlingPath(circledSeconds: number, seconds: number) {
+  const angle = circledAngle(circledSeconds)
+  const restingAngle = (Math.floor(angle / Math.PI + 0.5) + 1) * Math.PI
+  const slowDownSeconds = (2 * (restingAngle - angle)) / CIRCLING_SPEED
+  if (seconds > slowDownSeconds + SETTLE_SECONDS) return RESTING_PATH
+  const left = 1 - Math.min(1, seconds / slowDownSeconds)
+  const apart = parted(circledSeconds) * (1 - spring(seconds, slowDownSeconds * 0.8))
+  const small = shrunk(circledSeconds) * (1 - ease(seconds, 0, slowDownSeconds * 0.8))
+  return bubbles(
+    RADIUS * (RESTING_OFFSET + EXTRA_OFFSET * apart),
+    RADIUS * (1 - SHRINK * small),
+    restingAngle - (restingAngle - angle) * left ** 2,
+  )
 }
 
 export const RESTING_PATH = bubbles(RADIUS * RESTING_OFFSET, RADIUS, 0)

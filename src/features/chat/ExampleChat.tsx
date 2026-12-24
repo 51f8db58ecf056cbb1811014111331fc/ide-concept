@@ -1,4 +1,5 @@
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
+import { AgentRow } from '@/features/chat/AgentRow'
 import { ExampleSteps } from '@/features/chat/ExampleSteps'
 import { InlineCode } from '@/features/chat/InlineCode'
 import { LimitCard } from '@/features/chat/LimitCard'
@@ -50,20 +51,22 @@ function Reply() {
   const dispatch = useAppDispatch()
   return (
     <>
-      <p className="m-0">
-        Todos are saved in{' '}
-        <button
-          onClick={() => dispatch(editorActions.openFile('src/storage.ts'))}
-          className="cursor-pointer rounded bg-code px-1 py-px font-mono text-[12.5px] text-info underline decoration-info/40 underline-offset-2 hover:decoration-info"
-        >
-          storage.ts:9
-        </button>
-        , so I'll add <InlineCode>toggle()</InlineCode> next to <InlineCode>add()</InlineCode> and save the
-        same way.
-      </p>
-      <ExampleSteps />
-      <PermissionStep />
-      <p className="m-0">You can click a todo to mark it as done. Click again to undo.</p>
+      <AgentRow>
+        <p className="m-0">
+          Todos are saved in{' '}
+          <button
+            onClick={() => dispatch(editorActions.openFile('src/storage.ts'))}
+            className="cursor-pointer rounded bg-code px-1 py-px font-mono text-[12.5px] text-info underline decoration-info/40 underline-offset-2 hover:decoration-info"
+          >
+            storage.ts:9
+          </button>
+          , so I'll add <InlineCode>toggle()</InlineCode> next to <InlineCode>add()</InlineCode> and save the
+          same way.
+        </p>
+        <ExampleSteps />
+        <PermissionStep />
+        <p className="m-0">You can click a todo to mark it as done. Click again to undo.</p>
+      </AgentRow>
       <AgentStatus />
       <QueuedMessages />
     </>

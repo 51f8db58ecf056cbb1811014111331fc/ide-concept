@@ -1,5 +1,5 @@
 import { cn } from '@/shared/lib/cn'
-import { circlingPath, joiningPath, RESTING_PATH } from '@/shared/ui/logoMotion'
+import { circlingPath, joiningPath, RESTING_PATH, settlingPath } from '@/shared/ui/logoMotion'
 import { type Ref, useEffect, useRef } from 'react'
 
 interface LogoProps {
@@ -23,27 +23,36 @@ export function Logo({ size = 26, className, pathRef }: LogoProps & { pathRef?: 
   )
 }
 
-function MovingLogo({ pathAt, className, ...props }: LogoProps & { pathAt: (seconds: number) => string }) {
+function animate(path: SVGPathElement | null, pathAt: (seconds: number) => string) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  let startedAt: number | undefined
+  let request = requestAnimationFrame(function move(now) {
+    startedAt ??= now
+    path?.setAttribute('d', pathAt((now - startedAt) / 1000))
+    request = requestAnimationFrame(move)
+  })
+  return () => cancelAnimationFrame(request)
+}
+
+export function JoiningLogo({ className, ...props }: LogoProps) {
   const pathRef = useRef<SVGPathElement>(null)
-
-  useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let startedAt: number | undefined
-    let request = requestAnimationFrame(function move(now) {
-      startedAt ??= now
-      pathRef.current?.setAttribute('d', pathAt((now - startedAt) / 1000))
-      request = requestAnimationFrame(move)
-    })
-    return () => cancelAnimationFrame(request)
-  }, [pathAt])
-
+  useEffect(() => animate(pathRef.current, joiningPath), [])
   return <Logo {...props} pathRef={pathRef} className={cn('overflow-visible', className)} />
 }
 
-export function JoiningLogo(props: LogoProps) {
-  return <MovingLogo {...props} pathAt={joiningPath} />
-}
+export function WorkingLogo({ working, className, ...props }: LogoProps & { working: boolean }) {
+  const pathRef = useRef<SVGPathElement>(null)
+  const circledSeconds = useRef(0)
 
-export function CirclingLogo(props: LogoProps) {
-  return <MovingLogo {...props} pathAt={circlingPath} />
+  useEffect(() => {
+    if (working)
+      return animate(pathRef.current, (seconds) => {
+        circledSeconds.current = seconds
+        return circlingPath(seconds)
+      })
+    if (circledSeconds.current)
+      return animate(pathRef.current, (seconds) => settlingPath(circledSeconds.current, seconds))
+  }, [working])
+
+  return <Logo {...props} pathRef={pathRef} className={cn('overflow-visible', className)} />
 }

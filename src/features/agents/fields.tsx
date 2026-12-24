@@ -54,7 +54,7 @@ export function Checkbox({ on, label, onClick }: { on: boolean; label: string; o
       onClick={onClick}
       className={cn(
         'flex size-4 shrink-0 cursor-pointer items-center justify-center rounded',
-        on ? 'bg-info text-white' : 'border-[1.5px] border-border-strong',
+        on ? 'bg-info text-primary-foreground' : 'border-[1.5px] border-border-strong',
       )}
     >
       {on && <Check className="size-3" strokeWidth={3} />}
@@ -86,7 +86,7 @@ export function Radio({
           on ? 'bg-info' : 'border-[1.5px] border-border-strong',
         )}
       >
-        {on && <span className="size-1.5 rounded-full bg-white" />}
+        {on && <span className="size-1.5 rounded-full bg-primary-foreground" />}
       </span>
       <span className="flex flex-col gap-0.5">
         <span className="text-[13px] font-medium">{title}</span>

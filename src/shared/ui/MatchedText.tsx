@@ -5,7 +5,7 @@ export function MatchedText({ text, query }: { text: string; query: string }) {
   return (
     <>
       {text.slice(0, start)}
-      <span className="text-primary">{text.slice(start, end)}</span>
+      <span className="rounded-[3px] bg-primary/20 text-primary">{text.slice(start, end)}</span>
       {text.slice(end)}
     </>
   )

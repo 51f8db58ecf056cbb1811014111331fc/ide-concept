@@ -1,0 +1,60 @@
+const RADIUS = 8
+const CENTER = { x: 12, y: 8 }
+const RESTING_OFFSET = 0.5
+const EXTRA_OFFSET = 0.52
+const SHRINK = 0.52
+const MEET_AT = 1.7
+const DAMPING = 3.1
+const STIFFNESS = 9
+const MOVE_SECONDS = 3
+const REST_SECONDS = 4
+const TURN_SECONDS = 1.2
+const SPEED_UP_SECONDS = 0.8
+
+function ease(time: number, from: number, to: number) {
+  const progress = Math.min(1, Math.max(0, (time - from) / (to - from)))
+  return progress ** 3 * (10 + progress * (-15 + 6 * progress))
+}
+
+function spring(time: number, from: number) {
+  const elapsed = Math.max(0, time - from)
+  const swing = Math.cos(STIFFNESS * elapsed) + (DAMPING / STIFFNESS) * Math.sin(STIFFNESS * elapsed)
+  return 1 - Math.exp(-DAMPING * elapsed) * swing
+}
+
+function circle(x: number, y: number, radius: number) {
+  const [left, top, r, width] = [x - radius, y, radius, radius * 2].map((value) => value.toFixed(3))
+  return `M${left} ${top}a${r} ${r} 0 1 0 ${width} 0a${r} ${r} 0 1 0 -${width} 0Z`
+}
+
+function bubbles(offset: number, radius: number, angle: number) {
+  const x = offset * Math.cos(angle)
+  const y = offset * Math.sin(angle)
+  return circle(CENTER.x - x, CENTER.y - y, radius) + circle(CENTER.x + x, CENTER.y + y, radius)
+}
+
+function parted(seconds: number) {
+  return ease(seconds, 0, 0.75)
+}
+
+function shrunk(seconds: number) {
+  return ease(seconds, 0.2, 1)
+}
+
+export function joiningPath(seconds: number) {
+  const time = seconds % (MOVE_SECONDS + REST_SECONDS)
+  if (time > MOVE_SECONDS) return RESTING_PATH
+  const offset = RESTING_OFFSET + EXTRA_OFFSET * (parted(time) - spring(time, MEET_AT))
+  const size = 1 - SHRINK * (shrunk(time) - ease(time, 0.95, MEET_AT))
+  return bubbles(RADIUS * offset, RADIUS * size, 2 * Math.PI * ease(time, 0.2, 1.75))
+}
+
+export function circlingPath(seconds: number) {
+  const offset = RESTING_OFFSET + EXTRA_OFFSET * parted(seconds)
+  const size = 1 - SHRINK * shrunk(seconds)
+  const speedUp = Math.min(seconds, SPEED_UP_SECONDS)
+  const turns = (speedUp ** 2 / (2 * SPEED_UP_SECONDS) + seconds - speedUp) / TURN_SECONDS
+  return bubbles(RADIUS * offset, RADIUS * size, 2 * Math.PI * turns)
+}
+
+export const RESTING_PATH = bubbles(RADIUS * RESTING_OFFSET, RADIUS, 0)

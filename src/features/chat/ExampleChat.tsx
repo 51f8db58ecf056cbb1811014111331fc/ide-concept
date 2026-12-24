@@ -54,7 +54,7 @@ function Reply() {
         Todos are saved in{' '}
         <button
           onClick={() => dispatch(editorActions.openFile('src/storage.ts'))}
-          className="cursor-pointer rounded bg-code px-1 py-px font-mono text-[12.5px] text-info hover:underline"
+          className="cursor-pointer rounded bg-code px-1 py-px font-mono text-[12.5px] text-info underline decoration-info/40 underline-offset-2 hover:decoration-info"
         >
           storage.ts:9
         </button>

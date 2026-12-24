@@ -63,8 +63,8 @@
   --muted-foreground: rgb(255 255 255 / 0.52);
   --accent: rgb(255 255 255 / 0.05);
   --selected: rgb(255 255 255 / 0.08);
-  --primary: rgb(68 137 255);
-  --primary-foreground: rgb(255 255 255);
+  --primary: rgb(242 242 242);
+  --primary-foreground: rgb(20 20 20);
   --border: rgb(255 255 255 / 0.04);
   --border-strong: rgb(255 255 255 / 0.08);
   --ring: rgb(255 255 255 / 0.35);
@@ -76,7 +76,7 @@
   --vc-added: rgb(0 236 126);
   --vc-modified: rgb(245 142 58);
   --vc-deleted: rgb(245 59 58);
-  --info: rgb(51 125 244);
+  --info: rgb(242 242 242);
   --warning: rgb(245 142 58);
   --success: rgb(0 236 126);
   --danger: rgb(245 59 58);
@@ -110,7 +110,7 @@
   --muted-foreground: rgb(25 25 25 / 0.56);
   --accent: rgb(0 0 0 / 0.06);
   --selected: rgb(0 0 0 / 0.08);
-  --primary: rgb(49 124 255);
+  --primary: rgb(25 25 25);
   --primary-foreground: rgb(255 255 255);
   --border: rgb(0 0 0 / 0.06);
   --border-strong: rgb(0 0 0 / 0.08);
@@ -123,7 +123,7 @@
   --vc-added: rgb(0 165 88);
   --vc-modified: rgb(245 142 58);
   --vc-deleted: rgb(245 59 58);
-  --info: rgb(51 125 244);
+  --info: rgb(25 25 25);
   --warning: rgb(245 142 58);
   --success: rgb(0 165 88);
   --danger: rgb(245 59 58);
@@ -201,26 +201,6 @@ body {
 .scrollbar-thin {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--muted-foreground) 35%, transparent) transparent;
-}
-
-.logo-loop {
-  animation: logo-loop 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-@keyframes logo-loop {
-  0%,
-  25%,
-  100% {
-    d: path('M4 8a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM12 8a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z');
-  }
-  50%,
-  70% {
-    d: path('M0 8a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM16 8a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z');
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .logo-loop {
-    animation: none;
-  }
 }
 
 .search-palette {

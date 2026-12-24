@@ -1,4 +1,5 @@
 import { useAppSelector } from '@/app/hooks'
+import { CirclingLogo } from '@/shared/ui/Logo'
 import { useEffect, useState } from 'react'
 
 const REDRAW_MS = 250
@@ -20,20 +21,7 @@ export function Thinking() {
       aria-live="polite"
       className="flex items-center gap-2 text-[14px] text-muted-foreground"
     >
-      <svg
-        width={28}
-        height={14}
-        viewBox="0 0 32 16"
-        fill="currentColor"
-        fillRule="evenodd"
-        className="shrink-0 text-primary"
-        aria-hidden="true"
-      >
-        <path
-          className="logo-loop"
-          d="M4 8a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM12 8a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z"
-        />
-      </svg>
+      <CirclingLogo size={21} className="mx-1 shrink-0 text-primary" />
       <span>Working…</span>
       <span className="tabular-nums">{Math.floor((Date.now() - startedAt[id]) / 1000)}s</span>
     </div>

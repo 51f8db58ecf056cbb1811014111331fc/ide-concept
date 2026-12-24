@@ -18,7 +18,7 @@ export function Tab({ active, dragged, className, ...props }: TabProps) {
       className={cn(
         'group flex h-7 shrink-0 cursor-pointer items-center gap-2 rounded-md border pl-2 pr-1 text-[12.5px] transition-colors duration-150',
         active
-          ? 'border-primary/60 bg-primary/15 text-foreground'
+          ? 'border-primary/30 bg-primary/10 text-foreground'
           : 'border-border-strong text-muted-foreground hover:border-muted-foreground/50 hover:text-foreground',
         dragged && 'opacity-50',
         className,

@@ -8,7 +8,7 @@
 <p align="center">An agentic IDE that's still comfortable to code in.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-concept-1F6FC4" alt="Status: concept">
+  <img src="https://img.shields.io/badge/status-WIP-1F6FC4" alt="Status: work in progress">
   <img src="https://img.shields.io/badge/type-interactive%20mock-6B7280" alt="Type: interactive mock">
 </p>
 

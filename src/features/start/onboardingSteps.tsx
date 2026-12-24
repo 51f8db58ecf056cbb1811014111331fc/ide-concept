@@ -55,7 +55,7 @@ function WelcomeStep() {
   return (
     <>
       <div className="flex flex-col gap-3.5 px-8 pb-6 pt-8">
-        <Logo size={48} className="text-primary" />
+        <Logo size={48} />
         <StepText title="Welcome">
           The agent works inside your project. Tell it what to change; it reads your code, edits files and
           runs commands, and you review and commit what it did.

@@ -16,15 +16,20 @@ const BUBBLE_RADIUS = 0.36
 const EYE_WIDTH = 0.34
 const EYE_HEIGHT = 0.56
 
-const BLINKS_AFTER_WORK = [1.1, 1.4]
-const INTRO_BLINKS = [1.6, 1.9, 3.5, 3.8]
+const SMILE_FROM = 0.95
+const SMILE_TO = 2.4
+const SMILE = { damping: 14, stiffness: 18 }
+const BLINKS_AFTER_WORK = [SMILE_FROM, SMILE_TO]
+const INTRO_SMILE_FROM = 3.3
+const INTRO_SMILE_TO = 4.8
+const INTRO_BLINKS = [1.6, 1.9, INTRO_SMILE_FROM, INTRO_SMILE_TO]
 const BLINK_SECONDS = 0.09
 const SHUT = 0.88
 
 export const SETTLE_SECONDS = 3
 
 const INTRO_OPENS_AT = 0.6
-const INTRO_SECONDS = 5.2
+const INTRO_SECONDS = 5.8
 
 const mix = (from: number, to: number, share: number) => from + (to - from) * share
 
@@ -71,6 +76,19 @@ function turn(time: number, from: number, pace: Spring) {
 const speedShare = (speed: number, { stiffness }: Spring) => Math.min(1, Math.abs(speed) / (stiffness * 0.62))
 
 const closing = (seconds: number) => 1 - ease(seconds, FIRST_MOVE, FIRST_MOVE + CLOSE_SECONDS)
+
+export const smiles = [-GAP, GAP].map((x) => `M${x - 0.333} 0a0.34 0.357 0 0 1 0.666 0`)
+
+function smileBetween(seconds: number, from: number, to: number) {
+  if (seconds < from || seconds >= to) return 0
+  return spring(seconds, from, SMILE) * (1 - ease(seconds, to - BLINK_SECONDS, to))
+}
+
+export const smileAfterWork = (seconds: number, staysHappy = false) =>
+  smileBetween(seconds, SMILE_FROM, staysHappy ? SETTLE_SECONDS + BLINK_SECONDS : SMILE_TO)
+
+export const introSmile = (seconds: number) =>
+  smileBetween(seconds % INTRO_SECONDS, INTRO_SMILE_FROM, INTRO_SMILE_TO)
 
 export const restingEyes = eyesIn({ angle: 0, speed: 0, open: 1, shut: 0 })
 

@@ -23,7 +23,7 @@ export function StartScreen() {
     <div className="flex min-h-0 flex-1 flex-col">
       <main className="flex flex-1 flex-col items-center justify-center gap-9 pb-10">
         <div className="flex flex-col items-center gap-3.5">
-          <Logo size={72} className="text-primary" />
+          <Logo size={72} />
           <h1 className="m-0 text-[26px] font-semibold tracking-[-0.01em]">Welcome back</h1>
           <p className="m-0 text-[14px] text-muted-foreground">Open a project to get started.</p>
         </div>

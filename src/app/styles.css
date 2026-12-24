@@ -52,6 +52,8 @@
 }
 
 :root {
+  --eye-top: rgb(158 247 230);
+  --eye-bottom: rgb(24 158 200);
   --radius: 0.5rem;
   --background: rgb(20 20 20);
   --foreground: rgb(255 255 255 / 0.9);

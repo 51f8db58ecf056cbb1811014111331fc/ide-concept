@@ -1,9 +1,7 @@
 import { useAppDispatch } from '@/app/hooks'
 import type { SessionItem } from '@/features/chat/data'
+import { SessionMark } from '@/features/chat/SessionMark'
 import { sessionActions } from '@/features/chat/slice'
-import { statusDot } from '@/features/chat/statusDot'
-import { cn } from '@/shared/lib/cn'
-import { Logo } from '@/shared/ui/Logo'
 import { Tab, TabCloseButton, TabGrip } from '@/shared/ui/Tab'
 import type { KeyboardEvent, MouseEvent } from 'react'
 
@@ -20,7 +18,7 @@ interface SessionTabProps {
 
 export function SessionTab({ session, active, dragged, renaming, onRename, ...drag }: SessionTabProps) {
   const dispatch = useAppDispatch()
-  const { id, title, status, empty } = session
+  const { id, title, status } = session
 
   const saveTitle = (value: string) => {
     dispatch(sessionActions.renameSession({ id, title: value }))
@@ -46,18 +44,9 @@ export function SessionTab({ session, active, dragged, renaming, onRename, ...dr
       {...drag}
     >
       <TabGrip className="size-4">
-        {empty ? (
-          <Logo size={16} className="shrink-0 text-primary" />
-        ) : (
-          <span
-            title={status}
-            className={cn(
-              'size-2 shrink-0 rounded-full',
-              statusDot[status],
-              status === 'running' && 'animate-pulse',
-            )}
-          />
-        )}
+        <span title={status} className="flex">
+          <SessionMark session={session} size={16} />
+        </span>
       </TabGrip>
       {renaming ? (
         <input

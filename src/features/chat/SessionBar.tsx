@@ -1,14 +1,12 @@
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { SessionActions } from '@/features/chat/SessionActions'
+import { SessionMark } from '@/features/chat/SessionMark'
 import { SessionSettingsButton } from '@/features/chat/SessionSettingsButton'
 import { SessionTab } from '@/features/chat/SessionTab'
 import { sessionActions } from '@/features/chat/slice'
-import { statusDot } from '@/features/chat/statusDot'
-import { cn } from '@/shared/lib/cn'
 import { useEdgeFade } from '@/shared/lib/useEdgeFade'
 import { useFittingCount } from '@/shared/lib/useFittingCount'
 import { IconButton } from '@/shared/ui/IconButton'
-import { Logo } from '@/shared/ui/Logo'
 import { TabOverflow } from '@/shared/ui/TabOverflow'
 import { MessagesSquare, Plus } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
@@ -63,16 +61,12 @@ export function SessionBar() {
         <TabOverflow
           noun="agents"
           Icon={MessagesSquare}
-          items={list.map(({ id, title, status, empty }) => ({
-            id,
-            label: title,
-            lead: empty ? (
-              <Logo size={14} className="shrink-0 text-primary" />
-            ) : (
-              <span className={cn('mx-[3px] size-2 shrink-0 rounded-full', statusDot[status])} />
-            ),
-            meta: (status === 'running' || status === 'waiting') && (
-              <span className="text-[11px] text-muted-foreground">{status}</span>
+          items={list.map((session) => ({
+            id: session.id,
+            label: session.title,
+            lead: <SessionMark session={session} size={16} />,
+            meta: (session.status === 'running' || session.status === 'waiting') && (
+              <span className="text-[11px] text-muted-foreground">{session.status}</span>
             ),
           }))}
           hidden={list.length - fit}

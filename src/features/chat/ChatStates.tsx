@@ -17,9 +17,9 @@ function CenteredState({
   return (
     <div className="flex h-full flex-col items-center justify-center gap-3 px-10 pb-10 text-center">
       {muted ? (
-        <Logo size={42} className="text-muted-foreground" />
+        <Logo size={42} muted className="text-muted-foreground" />
       ) : (
-        <WorkingLogo working size={42} className="my-3 text-primary" />
+        <WorkingLogo working size={42} className="my-3" />
       )}
       <span className="text-[15px] font-semibold">{title}</span>
       {children}
@@ -63,7 +63,7 @@ export function ModelGoneState() {
 export function EmptyState() {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-4 px-6 pb-10 text-center">
-      <IntroLogo size={64} className="my-4 text-primary" />
+      <IntroLogo size={64} className="my-4" />
       <div className="flex flex-col gap-1">
         <span className="text-[17px] font-semibold">What should we work on?</span>
         <span className="text-[13.5px] text-muted-foreground">todo-app · mark-done</span>

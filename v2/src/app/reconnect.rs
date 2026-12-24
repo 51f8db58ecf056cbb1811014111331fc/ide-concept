@@ -2,8 +2,9 @@ use rune::{El, Tx, el, row, text};
 use rune_kit::{Button, ButtonVariant, ControlSize, Kit};
 use rune_theme_opencode::icons;
 
-use super::{App, Connection, EDGE};
+use super::{App, Connection};
 use crate::shared::colors::modified;
+use crate::shared::sizes::WINDOW_EDGE;
 
 const HEIGHT: f32 = 36.0;
 const DOT: f32 = 7.0;
@@ -34,5 +35,5 @@ pub fn reconnect_bar(kit: &Kit) -> El {
         .role("status")
         .children([dot, note, retry]);
 
-    row().w_full().px(EDGE).pb(EDGE).child(bar.grow(1.0).min_w(0.0))
+    row().w_full().px(WINDOW_EDGE).pb(WINDOW_EDGE).child(bar.grow(1.0).min_w(0.0))
 }

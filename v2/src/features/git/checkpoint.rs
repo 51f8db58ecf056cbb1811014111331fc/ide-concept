@@ -3,10 +3,9 @@ use rune_kit::{Button, ButtonVariant, ControlSize, Kit};
 use rune_theme_opencode::icons;
 
 use super::commit_panel::message_field;
-use super::{Git, Phase, changed_files};
+use super::{Git, Phase};
 use crate::app::App;
-use crate::features::activity::line_counts;
-use crate::features::editor::CHANGES;
+use crate::project::{changed_files, line_counts};
 use crate::shared::colors::{accent, added};
 use crate::shared::widgets::{SMALL_ICON, card, label, muted};
 
@@ -26,7 +25,7 @@ pub fn checkpoint_card(app: &App, kit: &Kit) -> El {
 }
 
 fn review_button(kit: &Kit) -> El {
-    small_button("Review changes", ButtonVariant::Ghost, false, kit, |app| app.open_file(CHANGES))
+    small_button("Review changes", ButtonVariant::Ghost, false, kit, |app| app.open_changes())
 }
 
 fn small_button(
@@ -82,7 +81,7 @@ fn commit_card(app: &App, kit: &Kit) -> El {
         .w_full()
         .gap(GAP)
         .center_y()
-        .child(message_field(app, kit).build(kit).grow(1.0).min_w(0.0))
+        .child(message_field(app).build(kit).grow(1.0).min_w(0.0))
         .children([commit, push]);
 
     card(kit).padding(PADDING).gap(GAP).children([title, form])

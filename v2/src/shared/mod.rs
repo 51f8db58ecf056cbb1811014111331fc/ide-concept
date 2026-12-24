@@ -1,6 +1,10 @@
 pub mod colors;
+pub mod controls;
 pub mod eyes;
 pub mod glass;
 pub mod highlight;
 pub mod icons;
+pub mod rows;
+pub mod run_options;
+pub mod sizes;
 pub mod widgets;

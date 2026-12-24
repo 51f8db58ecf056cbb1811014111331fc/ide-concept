@@ -2,24 +2,26 @@ mod changes_button;
 mod checkpoint;
 mod commit_panel;
 mod no_git;
+mod push_panel;
+mod push_status;
 
 use std::collections::HashSet;
+use std::hash::{DefaultHasher, Hash, Hasher};
 
 use rune::TextEdit;
 
-use super::activity::{ACTIVITY, Activity};
+use crate::project::{ChangedFile, changed_files};
 
 pub use changes_button::changes_button;
 pub use checkpoint::checkpoint_card;
 pub use no_git::no_git_button;
 
-pub const BRANCH: &str = "mark-done";
 const PUSH_SECONDS: f64 = 1.6;
 const PUSHED_SECONDS: f64 = 3.0;
 const SHA_LENGTH: usize = 7;
 
 #[derive(Clone, Copy, Default, PartialEq, Debug)]
-pub enum Phase {
+enum Phase {
     #[default]
     Dirty,
     Committed,
@@ -33,8 +35,8 @@ pub enum Phase {
 }
 
 pub struct Git {
-    pub phase: Phase,
-    pub message: TextEdit,
+    phase: Phase,
+    message: TextEdit,
     sha: String,
     excluded: HashSet<&'static str>,
     pushes_too: bool,
@@ -52,21 +54,6 @@ impl Default for Git {
             options_open: false,
         }
     }
-}
-
-#[derive(Clone, Copy)]
-pub struct ChangedFile {
-    pub path: &'static str,
-    add: u32,
-    del: u32,
-    pub is_new: bool,
-}
-
-pub fn changed_files() -> impl Iterator<Item = ChangedFile> {
-    ACTIVITY.iter().filter_map(|&(path, activity)| match activity {
-        Activity::Changed { add, del, is_new, .. } => Some(ChangedFile { path, add, del, is_new }),
-        Activity::Read => None,
-    })
 }
 
 impl Git {
@@ -122,8 +109,6 @@ impl Git {
 }
 
 fn made_up_sha(message: &str, now: f64) -> String {
-    use std::hash::{DefaultHasher, Hash, Hasher};
-
     let mut hasher = DefaultHasher::new();
     (message, now.to_bits()).hash(&mut hasher);
     let mut sha = format!("{:016x}", hasher.finish());

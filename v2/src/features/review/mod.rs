@@ -1,4 +1,7 @@
 mod diff;
+mod file;
+mod hunk;
+mod lines;
 mod toolbar;
 mod view;
 

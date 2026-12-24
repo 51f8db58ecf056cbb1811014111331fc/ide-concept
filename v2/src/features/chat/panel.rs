@@ -1,15 +1,13 @@
 use rune::{Cx, El, ScrollSpec, Tx, col, el, icon, row};
 use rune_kit::Kit;
 
-use super::Content;
 use super::composer::composer;
-use super::example::example;
-use super::log::message_log;
-use super::mood::{mood, status_words};
-use super::restore::restore_dialog;
-use super::session_bar::session_bar;
-use super::session_settings::session_settings;
-use super::states::{empty, model_gone, starting};
+use super::example::{example, restore_dialog};
+use super::messages::message_log;
+use super::placeholders::{empty, model_gone, starting};
+use super::sessions::{Content, session_bar};
+use super::settings::session_settings;
+use super::status::{mood, status_words};
 use crate::app::{App, Connection, ModelStatus};
 use crate::shared::eyes::eyes;
 use crate::shared::glass;
@@ -29,34 +27,48 @@ const PILL_SIDES: f32 = 12.0;
 
 pub fn chat_panel(app: &App, cx: &mut Cx<App>, kit: &Kit, layer: &mut Vec<El>) -> El {
     let is_running = app.chat.is_running() && app.model_status == ModelStatus::Ready;
-    let content = match app.chat.current().map(|session| &session.content) {
-        _ if app.connection == Connection::Starting => Err(starting(app, kit)),
-        _ if app.model_status == ModelStatus::Gone => Err(model_gone(app, kit)),
-        Some(Content::Example) => Ok(example(app, kit)),
-        Some(Content::Log(log)) => Ok(message_log(app, log, is_running, kit)),
-        Some(Content::Empty) | None => Err(empty(app, kit)),
-    };
-    let page = match content {
-        Err(centered) => centered,
-        Ok(messages) => scrolled(app, messages, kit),
-    };
     let pill = (is_running && app.chat.is_far_from_end).then(|| jump_to_end(app, kit));
     let settings = app.chat.shows_settings.then(|| session_settings(app, kit, layer));
+    let page = el()
+        .w_full()
+        .grow(1.0)
+        .min_h(0.0)
+        .child(page(app, is_running, kit))
+        .children(pill)
+        .children(settings);
     restore_dialog(app, kit, layer);
 
     col()
         .w_full()
         .h_full()
         .child(session_bar(app, cx, kit, layer))
-        .child(el().w_full().grow(1.0).min_h(0.0).child(page).children(pill).children(settings))
+        .child(page)
         .child(composer(app, is_running, kit, layer))
 }
 
-fn scrolled(app: &App, messages: El, _: &Kit) -> El {
+fn page(app: &App, is_running: bool, kit: &Kit) -> El {
+    if app.connection == Connection::Starting {
+        return starting(app, kit);
+    }
+
+    if app.model_status == ModelStatus::Gone {
+        return model_gone(app, kit);
+    }
+
+    let Some(session) = app.chat.sessions.current() else { return empty(app, kit) };
+
+    match &session.content {
+        Content::Example => scrolled(app, example(app, session, kit)),
+        Content::Log(log) => scrolled(app, message_log(app, session, log, is_running, kit)),
+        Content::Empty => empty(app, kit),
+    }
+}
+
+fn scrolled(app: &App, messages: El) -> El {
     let column = messages.w_full().max_w(MAX_WIDTH).px(SIDES).pt(TOP).pb(BOTTOM);
 
     col()
-        .key(format!("{SCROLL} {}", app.chat.active))
+        .key(format!("{SCROLL} {}", app.chat.sessions.active))
         .w_full()
         .h_full()
         .min_h(0.0)
@@ -67,7 +79,7 @@ fn scrolled(app: &App, messages: El, _: &Kit) -> El {
 }
 
 fn jump_to_end(app: &App, kit: &Kit) -> El {
-    let Some(session) = app.chat.current() else { return el() };
+    let Some(session) = app.chat.sessions.current() else { return el() };
     let mood = mood(app, session);
     let key = format!("{SCROLL} {}", session.id);
     let pill = row()

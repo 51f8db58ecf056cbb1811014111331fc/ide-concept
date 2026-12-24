@@ -1,6 +1,10 @@
+mod actions;
+mod field;
 mod palette;
 mod preview;
+mod result_list;
 mod results;
+mod target;
 
 use rune::TextEdit;
 
@@ -40,6 +44,7 @@ enum OpenMenu {
     Actions,
 }
 
+#[derive(Default)]
 pub struct Search {
     pub is_open: bool,
     pub query: TextEdit,
@@ -48,20 +53,12 @@ pub struct Search {
     menu: Option<OpenMenu>,
 }
 
-impl Default for Search {
-    fn default() -> Self {
-        Self {
-            is_open: false,
-            query: TextEdit::new(""),
-            scope: Scope::All,
-            selected: 0,
-            menu: None,
-        }
-    }
-}
-
 impl Search {
     pub fn opened() -> Self {
         Self { is_open: true, ..Self::default() }
+    }
+
+    fn toggle(&mut self, menu: OpenMenu) {
+        self.menu = (self.menu != Some(menu)).then_some(menu);
     }
 }

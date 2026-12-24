@@ -15,9 +15,7 @@ use crate::features::start::{onboarding, start_screen};
 use crate::features::terminal::terminal_window;
 use crate::features::title_bar::title_bar;
 use crate::shared::glass;
-
-pub const BAR_HEIGHT: f32 = 40.0;
-pub const EDGE: f32 = 8.0;
+use crate::shared::sizes::WINDOW_EDGE as EDGE;
 
 pub fn view(app: &App, cx: &mut Cx<App>) -> El {
     let is_at_start = app.screen == Screen::Start;

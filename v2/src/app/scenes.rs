@@ -1,8 +1,7 @@
 use rune::TextEdit;
 
 use super::{App, Connection, Layout, ModelStatus, Popup};
-use crate::features::chat::data::MODELS;
-use crate::features::editor::CHANGES;
+const LIMITED_MODEL: usize = 1;
 
 type Scene = (&'static str, fn(&mut App));
 
@@ -12,7 +11,7 @@ pub const SCENES: &[Scene] = &[
     }),
     ("code", |app| app.open_demo().layout = Layout::Code),
     ("chat", |app| app.open_demo().layout = Layout::Chat),
-    ("review", |app| app.open_demo().open_file(CHANGES)),
+    ("review", |app| app.open_demo().open_changes()),
     ("commit", |app| app.open_demo().popup = Some(Popup::Changes)),
     ("quick-open", |app| app.open_demo().popup = Some(Popup::QuickOpen)),
     ("session-settings", |app| app.open_demo().chat.shows_settings = true),
@@ -41,6 +40,6 @@ pub const SCENES: &[Scene] = &[
 ];
 
 fn show_model(app: &mut App, status: ModelStatus) {
-    app.open_demo().chat.composer.model = MODELS[1];
+    app.open_demo().chat.options.model = LIMITED_MODEL;
     app.model_status = status;
 }

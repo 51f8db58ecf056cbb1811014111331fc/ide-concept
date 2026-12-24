@@ -1,13 +1,14 @@
 mod breadcrumbs;
 mod code;
-pub mod data;
+mod panel;
 mod tabs;
-mod view;
 
 use rune_kit::shell::TabDragState;
 
+use crate::project::name_of;
+
+pub use panel::editor_panel;
 pub use tabs::item_icon;
-pub use view::editor_panel;
 
 pub const CHANGES: &str = "changes";
 const FIRST_FILE: &str = "src/todos.ts";
@@ -93,14 +94,6 @@ impl Editor {
 
 pub fn title_of(id: &str) -> &str {
     if id == CHANGES { "Changes" } else { name_of(id) }
-}
-
-pub fn name_of(path: &str) -> &str {
-    path.rsplit('/').next().unwrap_or(path)
-}
-
-pub fn folder_of(path: &str) -> &str {
-    path.rsplit_once('/').map_or("", |(folder, _)| folder)
 }
 
 #[cfg(test)]

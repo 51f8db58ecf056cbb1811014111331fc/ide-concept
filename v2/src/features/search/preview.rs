@@ -2,10 +2,10 @@ use rune::tok::TextStyle;
 use rune::{El, col, el, row, text};
 use rune_kit::Kit;
 
-use super::palette::mark;
-use super::results::{Found, Target};
-use crate::features::activity::{Activity, activity_of, line_counts};
-use crate::features::editor::data::{Change, lines_of};
+use super::result_list::mark;
+use super::results::Found;
+use super::target::Target;
+use crate::project::{Activity, Change, activity_of, line_counts, lines_of};
 use crate::shared::colors::{accent, added, tint};
 use crate::shared::highlight::code_line;
 use crate::shared::icons::file_icon;

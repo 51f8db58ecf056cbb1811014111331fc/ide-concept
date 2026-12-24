@@ -2,9 +2,9 @@ use rune::{Cx, El, Player, SurfaceFit, Tx, col, el, text};
 use rune_kit::{Button, ButtonVariant, ControlSize, Kit};
 use rune_theme_opencode::icons;
 
-use crate::app::{App, Screen};
-use crate::features::title_bar;
+use crate::app::App;
 use crate::shared::eyes::{Mood, eyes};
+use crate::shared::sizes::TITLE_BAR;
 
 const FILM_SHAPE: f32 = 16.0 / 9.0;
 const FILM_SIDES: f32 = 64.0;
@@ -31,12 +31,12 @@ pub fn start_screen(app: &App, cx: &Cx<App>, kit: &Kit) -> El {
         .build(kit)
         .w(BUTTON_WIDTH);
 
-    col().w_full().center().gap(FILM_TO_BUTTON).pb(title_bar::HEIGHT).children([introduction, open])
+    col().w_full().center().gap(FILM_TO_BUTTON).pb(TITLE_BAR).children([introduction, open])
 }
 
 fn film_view(film: &Player, (width, height): (f32, f32)) -> El {
     let fitting = (width - FILM_SIDES)
-        .min((height - title_bar::HEIGHT - FILM_ABOVE_AND_BELOW) * FILM_SHAPE)
+        .min((height - TITLE_BAR - FILM_ABOVE_AND_BELOW) * FILM_SHAPE)
         .clamp(FILM_WIDTHS.0, FILM_WIDTHS.1);
 
     el().size(fitting, fitting / FILM_SHAPE).video(film, SurfaceFit::Fit).label(TAGLINE)
@@ -46,13 +46,4 @@ fn still(app: &App, kit: &Kit) -> El {
     let tagline = text(TAGLINE).font(kit.ty.body_medium).color(kit.c.text_base);
 
     col().items_center().gap(FILM_TO_BUTTON).children([eyes(Mood::Resting, app.now, EYES), tagline])
-}
-
-impl App {
-    pub fn open_demo(&mut self) -> &mut Self {
-        self.screen = Screen::Workspace;
-        self.start.film.stop();
-
-        self
-    }
 }

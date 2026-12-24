@@ -4,8 +4,8 @@ use rune_theme_opencode::icons;
 
 use super::{GROUP_HEIGHT, GROUP_PADDING};
 use crate::app::{App, Connection, Popup};
-use crate::features::editor::data::PROJECT;
-use crate::features::git::{BRANCH, changes_button, no_git_button};
+use crate::features::git::{changes_button, no_git_button};
+use crate::project::{self, BRANCH};
 use crate::shared::glass;
 use crate::shared::widgets::{icon_button, muted, small_divider, small_icon};
 
@@ -29,7 +29,6 @@ pub fn project_bar(app: &App, kit: &Kit, layer: &mut Vec<El>) -> El {
     } else {
         vec![no_git_button(app, kit, layer)]
     };
-
     let bar = row()
         .h(GROUP_HEIGHT)
         .px(GROUP_PADDING)
@@ -45,9 +44,9 @@ pub fn project_bar(app: &App, kit: &Kit, layer: &mut Vec<El>) -> El {
 }
 
 fn projects(app: &App, kit: &Kit, layer: &mut Vec<El>) -> El {
-    menu(app, Popup::Projects, PROJECT, &icons::FOLDER, kit)
+    menu(app, Popup::Projects, project::NAME, &icons::FOLDER, kit)
         .group_label("Projects")
-        .item(MenuItem::new(PROJECT).shortcut("~/code").checked(true))
+        .item(MenuItem::new(project::NAME).shortcut("~/code").checked(true))
         .item(MenuItem::new("weather-app").shortcut("~/code").checked(false))
         .item(MenuItem::new("portfolio").shortcut("devbox").checked(false))
         .separator()

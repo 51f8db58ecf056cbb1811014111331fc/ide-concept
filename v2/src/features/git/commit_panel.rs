@@ -1,30 +1,30 @@
-use rune::{Color, El, Tx, col, el, icon, row, text};
+use rune::{Color, El, Tx, col, el, row, text};
 use rune_kit::{
     Button, ButtonVariant, Checkbox, ControlSize, IconButton, IconButtonVariant, Kit, Menu,
     MenuItem, Placement, TextInput,
 };
 use rune_theme_opencode::icons;
 
-use super::{BRANCH, ChangedFile, changed_files};
 use crate::app::{App, Popup};
-use crate::features::activity::line_counts;
-use crate::features::editor::{CHANGES, name_of};
+use crate::project::{BRANCH, ChangedFile, changed_files, line_counts, name_of};
 use crate::shared::colors::{added, modified};
 use crate::shared::icons::file_icon;
-use crate::shared::widgets::{SMALL_ICON, label, line, menu_row, muted, pressable_row, small_icon};
+use crate::shared::rows::{menu_row, pressable_row};
+use crate::shared::widgets::{label, line, muted, small_icon};
 
+pub const SIDES: f32 = 8.0;
 const GAP: f32 = 6.0;
 const LETTER: f32 = 10.0;
-const FOOTER_SIDES: f32 = 8.0;
+const BUTTON_GAP: f32 = 2.0;
 
 pub fn commit_panel(app: &App, kit: &Kit, layer: &mut Vec<El>) -> El {
     let review = menu_row(small_icon(&icons::REVIEW, kit), "Review all changes", false, [], kit)
-        .on_press(|app: &mut App, _: &mut Tx| app.open_file(CHANGES));
+        .on_press(|app: &mut App, _: &mut Tx| app.open_changes());
 
     col()
         .w_full()
         .gap(GAP)
-        .child(message_field(app, kit).autofocus().build(kit))
+        .child(message_field(app).autofocus().build(kit))
         .child(col().w_full().children(changed_files().map(|file| file_row(app, file, kit))))
         .child(line(kit))
         .child(review)
@@ -32,7 +32,7 @@ pub fn commit_panel(app: &App, kit: &Kit, layer: &mut Vec<El>) -> El {
         .child(footer(app, kit, layer))
 }
 
-pub fn message_field(app: &App, _: &Kit) -> TextInput {
+pub fn message_field(app: &App) -> TextInput {
     TextInput::new(&app.git.message)
         .label("Commit message")
         .placeholder("Commit message")
@@ -59,13 +59,19 @@ fn file_row(app: &App, file: ChangedFile, kit: &Kit) -> El {
 }
 
 fn footer(app: &App, kit: &Kit, layer: &mut Vec<El>) -> El {
-    let pushes_too = app.git.pushes_too;
-    let (title, image) = if pushes_too {
+    let buttons = [commit_button(app, kit), options_menu(app, kit, layer)];
+
+    footer_row([row().gap(BUTTON_GAP).center_y().children(buttons)], kit)
+}
+
+fn commit_button(app: &App, kit: &Kit) -> El {
+    let (title, image) = if app.git.pushes_too {
         ("Commit & Push", &icons::ARROW_UP)
     } else {
         ("Commit", &icons::CHECK_SMALL)
     };
-    let commit = Button::new(title)
+
+    Button::new(title)
         .icon(image)
         .variant(ButtonVariant::Contrast)
         .control_size(ControlSize::Small)
@@ -78,59 +84,36 @@ fn footer(app: &App, kit: &Kit, layer: &mut Vec<El>) -> El {
             app.git.commit_and_push(app.now);
             app.close_popup(Popup::Changes);
         })
-        .build(kit);
-    let more = IconButton::new(&icons::CHEVRON_DOWN)
+        .build(kit)
+}
+
+fn options_menu(app: &App, kit: &Kit, layer: &mut Vec<El>) -> El {
+    let trigger = IconButton::new(&icons::CHEVRON_DOWN)
         .variant(IconButtonVariant::GhostMuted)
         .label("More commit options")
         .on_press(|app: &mut App, _: &mut Tx| app.git.options_open = !app.git.options_open)
         .build(kit);
-    let options = [("Commit & Push", true), ("Commit only", false)];
-    let menu = options.into_iter().fold(
-        Menu::new("commit options")
-            .label("Commit options")
-            .trigger(more)
-            .open(app.git.options_open)
-            .on_close(|app: &mut App| app.git.options_open = false)
-            .placement(Placement::BottomEnd),
-        |menu, (title, pushes)| {
-            menu.item(
-                MenuItem::new(title)
-                    .checked(pushes == pushes_too)
-                    .on_select(move |app: &mut App| app.git.pushes_too = pushes),
-            )
-        },
-    );
+    let option = |title: &str, pushes: bool| {
+        MenuItem::new(title)
+            .checked(pushes == app.git.pushes_too)
+            .on_select(move |app: &mut App| app.git.pushes_too = pushes)
+    };
 
-    footer_row([row().gap(2.0).center_y().child(commit).child(menu.build(kit, layer))], kit)
+    Menu::new("commit options")
+        .label("Commit options")
+        .trigger(trigger)
+        .open(app.git.options_open)
+        .on_close(|app: &mut App| app.git.options_open = false)
+        .placement(Placement::BottomEnd)
+        .item(option("Commit & Push", true))
+        .item(option("Commit only", false))
+        .build(kit, layer)
 }
 
-pub fn push_panel(app: &App, kit: &Kit) -> El {
-    let title = muted("1 commit not pushed yet", kit).px(FOOTER_SIDES).py(GAP);
-    let commit = row()
-        .w_full()
-        .px(FOOTER_SIDES)
-        .gap(GAP)
-        .center_y()
-        .child(icon(&icons::STATUS, SMALL_ICON).color(kit.c.icon_muted))
-        .child(label(app.git.message.text.clone(), kit).truncate().grow(1.0).min_w(0.0))
-        .child(text(app.git.sha.clone()).font(kit.ty.mono).color(kit.c.text_muted));
-    let push = Button::new("Push")
-        .icon(&icons::ARROW_UP)
-        .variant(ButtonVariant::Contrast)
-        .control_size(ControlSize::Small)
-        .on_press(|app: &mut App, _: &mut Tx| {
-            app.git.push(app.now);
-            app.close_popup(Popup::Changes);
-        })
-        .build(kit);
-
-    col().w_full().gap(GAP).children([title, commit, line(kit), footer_row([push], kit)])
-}
-
-fn footer_row(buttons: impl IntoIterator<Item = El>, kit: &Kit) -> El {
+pub fn footer_row(buttons: impl IntoIterator<Item = El>, kit: &Kit) -> El {
     row()
         .w_full()
-        .pl(FOOTER_SIDES)
+        .pl(SIDES)
         .gap(GAP)
         .center_y()
         .child(small_icon(&icons::BRANCH, kit))

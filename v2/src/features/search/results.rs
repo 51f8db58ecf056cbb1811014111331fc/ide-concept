@@ -1,9 +1,7 @@
 use super::Scope;
+use super::target::Target;
 use crate::app::App;
-use crate::features::activity::{Activity, activity_of};
-use crate::features::chat::Status;
-use crate::features::editor::data::FILES;
-use crate::features::editor::{CHANGES, folder_of, name_of};
+use crate::project::{Activity, BRANCH, FILES, activity_of, folder_of, name_of};
 
 const MIN_CODE_QUERY: usize = 2;
 const FEW_FILES: usize = 5;
@@ -16,39 +14,12 @@ const COMMANDS: [(&str, &str, Target); 2] = [
 ];
 
 #[derive(Clone, PartialEq, Debug)]
-pub enum Target {
-    File(&'static str),
-    Line(&'static str, usize),
-    Session(String, Status),
-    NewSession,
-    Review,
-}
-
-#[derive(Clone, PartialEq, Debug)]
 pub struct Found {
     pub group: &'static str,
     pub title: String,
     pub detail: String,
     pub target: Target,
     pub age: &'static str,
-}
-
-impl Target {
-    pub fn path(&self) -> Option<&'static str> {
-        match self {
-            Self::File(path) | Self::Line(path, _) => Some(path),
-            _ => None,
-        }
-    }
-
-    pub fn verb(&self) -> &'static str {
-        match self {
-            Self::File(_) => "Open file",
-            Self::Line(..) => "Open line",
-            Self::Session(..) => "Open session",
-            Self::NewSession | Self::Review => "Run command",
-        }
-    }
 }
 
 pub fn results(app: &App) -> Vec<Found> {
@@ -118,14 +89,14 @@ fn code(query: &str, limit: usize) -> impl Iterator<Item = Found> {
 
 fn sessions(app: &App, query: &str) -> impl Iterator<Item = Found> {
     let group = if query.is_empty() { "Recent sessions" } else { "Sessions" };
-    let sessions = app.chat.sessions.iter().filter(move |session| {
-        session.title.to_lowercase().contains(query) || session.branch().contains(query)
+    let sessions = app.chat.sessions.all.iter().filter(move |session| {
+        session.title.to_lowercase().contains(query) || BRANCH.contains(query)
     });
 
     sessions.map(move |session| Found {
         group,
         title: session.title.clone(),
-        detail: session.branch().into(),
+        detail: BRANCH.into(),
         target: Target::Session(session.id.clone(), session.status),
         age: session.age,
     })
@@ -144,17 +115,6 @@ fn commands(query: &str) -> impl Iterator<Item = Found> {
             target,
             age: "",
         })
-}
-
-pub fn go_to(app: &mut App, target: &Target) {
-    app.search.is_open = false;
-
-    match target {
-        Target::File(path) | Target::Line(path, _) => app.open_file(path),
-        Target::Session(id, _) => app.chat.select(id),
-        Target::NewSession => app.chat.new_session(app.now),
-        Target::Review => app.open_file(CHANGES),
-    }
 }
 
 #[cfg(test)]

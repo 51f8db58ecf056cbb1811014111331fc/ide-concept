@@ -1,14 +1,13 @@
-mod view;
+mod output;
+mod rect;
+mod window;
 
 use rune::{TextEdit, Tx};
 
-use crate::features::title_bar::HEIGHT as TITLE_BAR;
+use rect::Rect;
 
-pub use view::terminal_window;
+pub use window::terminal_window;
 
-const SIZE: [f32; 2] = [640.0, 400.0];
-const MIN_SIZE: [f32; 2] = [480.0, 260.0];
-const EDGE: f32 = 12.0;
 const INPUT: &str = "terminal input";
 const OUTPUT: &str = "terminal output";
 const OUTPUTS: [(&str, &[&str]); 3] = [
@@ -31,23 +30,12 @@ const OUTPUTS: [(&str, &[&str]); 3] = [
     ("git status -s", &[" M src/todos.ts", " M src/ui/item.ts", "?? test/todos.test.ts"]),
 ];
 
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub struct Rect {
-    pub at: [f32; 2],
-    pub size: [f32; 2],
-}
-
+#[derive(Default)]
 pub struct Terminal {
     pub is_open: bool,
     command: TextEdit,
     lines: Vec<String>,
     rect: Option<Rect>,
-}
-
-impl Default for Terminal {
-    fn default() -> Self {
-        Self { is_open: false, command: TextEdit::new(""), lines: vec![], rect: None }
-    }
 }
 
 impl Terminal {
@@ -69,29 +57,10 @@ impl Terminal {
 
         let output = OUTPUTS.iter().find(|(name, _)| *name == command);
         self.lines.push(format!("$ {command}"));
-        self.lines
-            .extend(output.into_iter().flat_map(|(_, lines)| lines.iter().map(|l| l.to_string())));
-    }
 
-    fn rect_in(&self, window: [f32; 2]) -> Rect {
-        let under_the_button = Rect { at: [window[0], TITLE_BAR], size: SIZE };
-
-        self.rect.unwrap_or(under_the_button).kept_in(window)
-    }
-}
-
-impl Rect {
-    fn kept_in(self, window: [f32; 2]) -> Self {
-        let near = [EDGE, TITLE_BAR];
-        let size = [0, 1].map(|axis| {
-            let space = window[axis] - EDGE - near[axis];
-
-            self.size[axis].max(MIN_SIZE[axis]).min(space)
-        });
-        let at =
-            [0, 1].map(|axis| self.at[axis].min(window[axis] - EDGE - size[axis]).max(near[axis]));
-
-        Self { at, size }
+        if let Some((_, lines)) = output {
+            self.lines.extend(lines.iter().map(|line| line.to_string()));
+        }
     }
 }
 
@@ -108,14 +77,5 @@ mod tests {
 
         terminal.run("clear");
         assert!(terminal.lines.is_empty());
-    }
-
-    #[test]
-    fn stays_inside_the_window() {
-        let window = [1000.0, 700.0];
-        let rect = Rect { at: [2000.0, -50.0], size: [100.0, 5000.0] }.kept_in(window);
-
-        assert_eq!(rect.size, [MIN_SIZE[0], 700.0 - EDGE - TITLE_BAR]);
-        assert_eq!(rect.at, [1000.0 - EDGE - MIN_SIZE[0], TITLE_BAR]);
     }
 }

@@ -2,8 +2,8 @@ use rune::tok::TextStyle;
 use rune::{El, ScrollSpec, col, el, row, text};
 use rune_kit::Kit;
 
-use super::data::{Change, Line, lines_of};
 use crate::app::App;
+use crate::project::{Change, Line, lines_of};
 use crate::shared::colors::{added, modified};
 use crate::shared::highlight::code_line;
 

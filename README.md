@@ -103,5 +103,3 @@ Traditional IDEs have agents as extensions. ADEs (agentic development environmen
     <img src="media/logo-light.webp" alt="Twinberry" width="245">
   </picture>
 </p>
-
-<p align="center">Released under <a href="LICENSE">GPL-3.0</a>.</p>

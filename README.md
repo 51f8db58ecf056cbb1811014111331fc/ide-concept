@@ -16,7 +16,7 @@
   <img src="media/hero.webp" width="100%" alt="Video of the main features">
 </p>
 
-This is an IDE where you choose how much of the work goes to the agent. You can code on your own, work only in the chat, or keep both next to each other. Most tools make that choice for you: in an IDE the agent is an extension, and an ADE is built around the chat. The model is picked for each task, and you can change it in the settings.
+This is an IDE where you choose how much of the work goes to the agent. You can code on your own, work only in the chat, or keep both next to each other. Other tools make that choice for you: most IDEs add the agent as an extension, and ADEs are built around the chat. The model is picked for each task, and you can change it in the settings.
 
 ## Agent states
 

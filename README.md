@@ -104,4 +104,4 @@ Traditional IDEs have agents as extensions. ADEs (agentic development environmen
   </picture>
 </p>
 
-<p align="center">© 2026 Haris Rancevas. Released under <a href="LICENSE">GPL-3.0</a>.</p>
+<p align="center">Released under <a href="LICENSE">GPL-3.0</a>.</p>

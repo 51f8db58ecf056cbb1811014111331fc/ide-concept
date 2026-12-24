@@ -26,7 +26,7 @@ use slide::{Shares, Slide};
 pub use state::{Connection, Layout, ModelStatus, Popup, Screen};
 pub use window::run;
 
-const NAME: &str = "concept-c91e";
+const NAME: &str = "Bo";
 
 pub struct App {
     pub screen: Screen,

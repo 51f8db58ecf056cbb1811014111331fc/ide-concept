@@ -2,10 +2,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-NAME="concept-c91e"
+NAME="Bo"
+PROGRAM="bo"
 ICON="eyes"
 MACOS="13.0"
-NEUTRAL_FOLDER="/private/tmp/$NAME"
+NEUTRAL_FOLDER="/private/tmp/$PROGRAM"
 DESTINATION="${1:-/Applications}"
 APP="$NEUTRAL_FOLDER/$NAME.app"
 
@@ -33,8 +34,8 @@ write_info() {
 <dict>
   <key>CFBundleName</key><string>$NAME</string>
   <key>CFBundleDisplayName</key><string>$NAME</string>
-  <key>CFBundleExecutable</key><string>$NAME</string>
-  <key>CFBundleIdentifier</key><string>dev.$NAME.app</string>
+  <key>CFBundleExecutable</key><string>$PROGRAM</string>
+  <key>CFBundleIdentifier</key><string>dev.$PROGRAM.app</string>
   <key>CFBundleIconFile</key><string>$ICON</string>
   <key>CFBundleIconName</key><string>$ICON</string>
   <key>CFBundlePackageType</key><string>APPL</string>
@@ -51,7 +52,7 @@ PLIST
 assemble_app() {
   rm -rf "$APP"
   mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-  cp "$NEUTRAL_FOLDER/target/release/$NAME" "$APP/Contents/MacOS/"
+  cp "$NEUTRAL_FOLDER/target/release/$PROGRAM" "$APP/Contents/MacOS/"
   cp -R assets/film "$APP/Contents/Resources/"
   write_info
   xcrun actool "assets/$ICON.icon" --compile "$APP/Contents/Resources" --app-icon "$ICON" \

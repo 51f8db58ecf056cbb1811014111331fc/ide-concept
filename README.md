@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="media/logo-dark.webp">
-    <img src="media/logo-light.webp" alt="concept-c91e" width="85">
+    <img src="media/logo-light.webp" alt="Bo" width="85">
   </picture>
 </p>
 
@@ -111,7 +111,7 @@ The model is routed automatically by task complexity and token use, or you can s
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="media/logo-dark.webp">
-    <img src="media/logo-light.webp" alt="concept-c91e" width="60">
+    <img src="media/logo-light.webp" alt="Bo" width="60">
   </picture>
 </p>
 

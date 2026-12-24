@@ -105,3 +105,17 @@ The model is routed automatically by task complexity and token use, or you can s
 </td>
 </tr>
 </table>
+
+---
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/logo-dark.webp">
+    <img src="media/logo-light.webp" alt="concept-c91e" width="68">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/7f3a/concept-c91e/issues/new">Report a bug</a> ·
+  <a href="https://github.com/7f3a/concept-c91e/issues/new">Request a feature</a>
+</p>

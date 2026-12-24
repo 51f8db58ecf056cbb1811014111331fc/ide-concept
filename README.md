@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="media/logo-dark.webp">
-    <img src="media/logo-light.webp" alt="Twinberry" width="307">
+    <img src="media/logo-light.webp" alt="Twinberry" width="75">
   </picture>
 </p>
 
@@ -100,6 +100,6 @@ Traditional IDEs have agents as extensions. ADEs (agentic development environmen
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="media/logo-dark.webp">
-    <img src="media/logo-light.webp" alt="Twinberry" width="245">
+    <img src="media/logo-light.webp" alt="Twinberry" width="60">
   </picture>
 </p>

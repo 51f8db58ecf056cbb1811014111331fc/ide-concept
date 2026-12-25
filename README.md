@@ -12,7 +12,9 @@
   <img src="https://img.shields.io/badge/type-interactive%20mock-6B7280" alt="Type: interactive mock">
 </p>
 
-<p align="center"><sub>Still being built. Watch for updates or <a href="https://discord.gg/2agv2m55T">join us on Discord</a>.</sub></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="media/status-dark.svg"><img src="media/status-light.svg" alt="In development. Watch the repository to follow along"></picture>
+</p>
 
 <p align="center">
   <img src="media/hero.webp" width="100%" alt="Video of the main features">

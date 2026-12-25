@@ -18,9 +18,7 @@
   <img src="media/hero.webp" width="100%" alt="Video of the main features">
 </p>
 
-Some days you write the code yourself, other days you leave it to an agent. IDEs are made for the first and ADEs for the second, so you end up switching apps. Here you switch layouts.
-
-The model is routed automatically by task complexity and token use, or you can set it yourself.
+Some days you write the code yourself, other days you leave it to an agent. IDEs are made for the first and ADEs for the second, so you end up switching apps. In Bo you switch layouts, and when you hand over a task, it goes to a model that fits the job or one you pick.
 
 ## Agent states
 

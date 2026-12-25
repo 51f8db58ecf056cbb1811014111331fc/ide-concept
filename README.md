@@ -7,10 +7,7 @@
 
 <p align="center"><b>Your editor when you want it, your agent when you don't.</b></p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/status-WIP-1F6FC4" alt="Status: work in progress">
-  <img src="https://img.shields.io/badge/type-interactive%20mock-6B7280" alt="Type: interactive mock">
-</p>
+<p align="center">Still being built. Watch for updates or <a href="https://discord.gg/2agv2m55T">join us on Discord</a>.</p>
 
 <p align="center">
   <img src="media/hero.webp" width="100%" alt="Video of the main features">
@@ -110,8 +107,8 @@ The model is routed automatically by task complexity and token use, or you can s
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media/logo-dark.webp">
-    <img src="media/logo-light.webp" alt="Bo" width="71">
+    <source media="(prefers-color-scheme: dark)" srcset="media/footer-dark.svg">
+    <img src="media/footer-light.svg" alt="Keep an eye on this one" width="300">
   </picture>
 </p>
 

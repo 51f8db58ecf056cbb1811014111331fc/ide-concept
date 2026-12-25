@@ -10,6 +10,11 @@
 <p align="center">Still being built. Watch for updates or <a href="https://discord.gg/2agv2m55T">join us on Discord</a>.</p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/status-WIP-1F6FC4" alt="Status: work in progress">
+  <img src="https://img.shields.io/badge/type-interactive%20mock-6B7280" alt="Type: interactive mock">
+</p>
+
+<p align="center">
   <img src="media/hero.webp" width="100%" alt="Video of the main features">
 </p>
 

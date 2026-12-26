@@ -118,3 +118,5 @@ Some days you write the code yourself, other days you leave it to an agent. IDEs
 </p>
 
 <p align="center"><a href="https://discord.gg/2agv2m55T"><picture><source media="(prefers-color-scheme: dark)" srcset="media/discord-dark.svg"><img src="media/discord-light.svg" alt="Join us on Discord"></picture></a><a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="media/license-dark.svg"><img src="media/license-light.svg" alt="GPL-3.0 license"></picture></a></p>
+
+<p align="center">The bundled tools keep <a href="licenses/README.md">their own licenses</a>.</p>

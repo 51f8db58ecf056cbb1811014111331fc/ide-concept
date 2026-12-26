@@ -13,7 +13,10 @@ impl App {
         self.match_window_theme(tx);
 
         if self.screen == Screen::Start {
-            return false;
+            self.now = now;
+            tx.wake_after(FRAME);
+
+            return true;
         }
 
         let shares = Shares::of(self.layout, self.explorer.is_open);

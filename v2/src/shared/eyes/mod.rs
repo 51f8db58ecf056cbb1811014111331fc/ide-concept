@@ -55,6 +55,7 @@ pub enum Mood {
     Stopped,
     Asleep,
     Searching,
+    Looking,
     Worried,
     Happy,
     Intro(f64),
@@ -72,10 +73,18 @@ fn working_face(work: Work, now: f64, stays_happy: bool) -> Face {
 }
 
 pub fn eyes(mood: Mood, now: f64, width: f32) -> El {
+    let (eyes, colors) = outlines(mood, now);
+
+    draw(eyes, colors.map(Color::srgb), width)
+}
+
+pub fn plain_eyes(mood: Mood, now: f64, width: f32, color: Color) -> El {
+    draw(outlines(mood, now).0, [color; 2], width)
+}
+
+fn draw(eyes: [Vec<Point>; 2], [top, bottom]: [Color; 2], width: f32) -> El {
     let scale = width / VIEW[0];
     let place = |[x, y]: Point| [(x + VIEW[0] / 2.0) * scale, (y + VIEW[1] / 2.0) * scale];
-    let (eyes, colors) = outlines(mood, now);
-    let [top, bottom] = colors.map(Color::srgb);
     let shape = eyes.into_iter().fold(Shape::new(), |shape, eye| {
         let points: Vec<Point> = eye.into_iter().map(place).collect();
 
@@ -92,6 +101,7 @@ fn outlines(mood: Mood, now: f64) -> ([Vec<Point>; 2], [u32; 2]) {
         Mood::Stopped => (moods::stopped(), STONE),
         Mood::Asleep => (moods::asleep(now), VIOLET),
         Mood::Searching => (moods::searching(now), SKY),
+        Mood::Looking => (moods::looking(now), LAGOON),
         Mood::Worried => (moods::worried(now), CORAL),
         Mood::Resting => face_outlines(&motion::resting(), LAGOON),
         Mood::Happy => face_outlines(&motion::happy(), MINT),

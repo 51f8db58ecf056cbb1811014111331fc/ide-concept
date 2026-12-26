@@ -19,6 +19,20 @@ const SEEK_HOLD: f32 = 2.2;
 const SEEK_GAP: f32 = 0.46;
 const SEEK_EYE_WIDTH: f32 = 0.3;
 const SEEK_BLINKS: [f32; 2] = [0.8, 2.4];
+const LOOK_EVERY: f32 = 4.8;
+const LOOKS_ASIDE: [(f32, f32); 8] = [
+    (0.08, 0.0),
+    (0.18, -0.2),
+    (0.32, -0.2),
+    (0.44, 0.2),
+    (0.6, 0.2),
+    (0.72, 0.07),
+    (0.84, 0.07),
+    (1.0, 0.0),
+];
+const LOOKS_UP_AND_DOWN: [(f32, f32); 6] =
+    [(0.32, 0.0), (0.44, -0.09), (0.6, -0.09), (0.72, 0.11), (0.84, 0.11), (1.0, 0.0)];
+const LOOK_BLINKS: [f32; 2] = [1.82, 4.32];
 const SHAKE_EVERY: f32 = 3.4;
 const SHAKE_FROM: f32 = 2.4;
 const SHAKE_SECONDS: f32 = 0.8;
@@ -61,6 +75,15 @@ pub fn searching(now: f64) -> [Vec<Point>; 2] {
     [-SEEK_GAP, SEEK_GAP].map(|x| ellipse([x + shift, 0.0], [SEEK_EYE_WIDTH, height]))
 }
 
+pub fn looking(now: f64) -> [Vec<Point>; 2] {
+    let time = cycle(now, LOOK_EVERY);
+    let [aside, down] =
+        [&LOOKS_ASIDE[..], &LOOKS_UP_AND_DOWN].map(|keys| keyed(time / LOOK_EVERY, keys));
+    let height = EYE_HEIGHT * (1.0 - shutness(time, LOOK_BLINKS)).max(0.12);
+
+    [-GAP, GAP].map(|x| ellipse([x + aside, down], [EYE_WIDTH, height]))
+}
+
 pub fn worried(now: f64) -> [Vec<Point>; 2] {
     let share = ((cycle(now, SHAKE_EVERY) - SHAKE_FROM) / SHAKE_SECONDS).clamp(0.0, 1.0);
     let shift = -SHAKE * (2.0 * TAU * share).sin();
@@ -85,6 +108,17 @@ fn cycle(now: f64, seconds: f32) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn looks_around_without_jumping() {
+        let middle = |now: f64| (looking(now)[0][0][0] + looking(now)[1][32][0]) / 2.0;
+        let at = |frame: i32| middle(f64::from(frame) / 60.0);
+        let frames = 0..600;
+
+        assert!(frames.clone().all(|frame| (at(frame + 1) - at(frame)).abs() < 0.03));
+        assert!(frames.clone().any(|frame| at(frame) < -0.19));
+        assert!(frames.clone().any(|frame| at(frame) > 0.19));
+    }
 
     #[test]
     fn stays_inside_its_box() {

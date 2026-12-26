@@ -12,7 +12,7 @@ impl App {
             return false;
         }
 
-        if key.is_command('s') {
+        if key.is_command('k') {
             self.open_search();
         } else if key.is_command('f') {
             self.explorer.is_open = !self.explorer.is_open;

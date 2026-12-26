@@ -1,13 +1,12 @@
 use rune::{Color, Cx, El, icon, row};
 use rune_kit::Kit;
 use rune_kit::shell::{TabItem, TabOrientation, TabOverflow, TabReorder, TabStrip};
-use rune_theme_opencode::icons;
 
 use super::{CHANGES, title_of};
 use crate::app::App;
 use crate::shared::colors::modified;
 use crate::shared::glass;
-use crate::shared::icons::file_icon;
+use crate::shared::icons::{self, file_icon};
 use crate::shared::widgets::SMALL_ICON;
 
 const SLOT: &str = "file tabs";
@@ -30,9 +29,10 @@ pub fn file_tabs(app: &App, cx: &mut Cx<App>, kit: &Kit) -> El {
         .active(app.editor.active.as_deref())
         .viewport_width(cx.layout_size(SLOT).map(|[width, _]| width))
         .overflow(TabOverflow::Scroll { fade_width: FADE })
+        .overflow_chevrons(false)
         .row_height(HEIGHT)
         .gap(GAP)
-        .close_icon(&icons::XMARK_SMALL)
+        .close_icon(&icons::CLOSE)
         .hover_none(true)
         .fill(Color::TRANSPARENT)
         .drag_state(&app.editor.drag, |app: &mut App| &mut app.editor.drag)

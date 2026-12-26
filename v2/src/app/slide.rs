@@ -9,17 +9,19 @@ pub struct Shares {
     pub split: f32,
     pub chat: f32,
     pub tree: f32,
+    pub quick_open: f32,
 }
 
 impl Shares {
-    pub fn of(layout: Layout, has_tree: bool) -> Self {
-        let share = |other| f32::from(u8::from(layout == other));
+    pub fn of(layout: Layout, has_tree: bool, has_quick_open: bool) -> Self {
+        let share = |is_shown| f32::from(u8::from(is_shown));
 
         Self {
-            code: share(Layout::Code),
-            split: share(Layout::Split),
-            chat: share(Layout::Chat),
-            tree: f32::from(u8::from(has_tree)),
+            code: share(layout == Layout::Code),
+            split: share(layout == Layout::Split),
+            chat: share(layout == Layout::Chat),
+            tree: share(has_tree),
+            quick_open: share(has_quick_open),
         }
     }
 
@@ -31,6 +33,7 @@ impl Shares {
             split: mix(self.split, to.split),
             chat: mix(self.chat, to.chat),
             tree: mix(self.tree, to.tree),
+            quick_open: mix(self.quick_open, to.quick_open),
         }
     }
 }
@@ -78,10 +81,10 @@ mod tests {
 
     #[test]
     fn a_new_layout_starts_from_where_the_panels_are() {
-        let code = Shares::of(Layout::Code, true);
+        let code = Shares::of(Layout::Code, true, false);
         let mut slide = Slide::resting(code);
 
-        slide.go_to(Shares::of(Layout::Chat, true), 1.0);
+        slide.go_to(Shares::of(Layout::Chat, true, false), 1.0);
         let halfway = slide.at(1.1);
         assert!(halfway != code && halfway != slide.end());
 

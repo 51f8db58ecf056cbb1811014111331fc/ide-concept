@@ -76,7 +76,7 @@ impl Default for App {
             start: Start::default(),
             waker: None,
             splits: Splits::default(),
-            slide: Slide::resting(Shares::of(Layout::default(), true)),
+            slide: Slide::resting(Shares::of(Layout::default(), true, false)),
             has_started: false,
             revealed_tabs: Default::default(),
             window_theme: None,

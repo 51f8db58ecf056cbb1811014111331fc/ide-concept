@@ -1,13 +1,13 @@
 use rune::{El, Icon, Tx, row, text};
 use rune_kit::{Button, ButtonVariant, ControlSize, Kit, Menu, MenuItem, Placement};
-use rune_theme_opencode::icons;
 
 use super::{GROUP_HEIGHT, GROUP_PADDING};
 use crate::app::{App, Connection, Popup};
 use crate::features::git::{changes_button, no_git_button};
 use crate::project::{self, BRANCH};
 use crate::shared::glass;
-use crate::shared::widgets::{icon_button, muted, small_divider, small_icon};
+use crate::shared::icons;
+use crate::shared::widgets::{muted, small_icon};
 
 const GAP: f32 = 2.0;
 const MENU_WIDTH: f32 = 256.0;
@@ -16,14 +16,6 @@ pub fn project_bar(app: &App, kit: &Kit, layer: &mut Vec<El>) -> El {
     let slash = text("/").font(kit.ty.ui).color(kit.c.text_faint).a11y_hidden();
     let starting = (app.connection == Connection::Starting)
         .then(|| muted("Starting OpenCode…", kit).role("status").pr(GROUP_PADDING));
-    let search = icon_button(
-        "search",
-        &icons::MAGNIFYING_GLASS,
-        "Search",
-        app.search.is_open,
-        kit,
-        |app: &mut App, _: &mut Tx| app.open_search(),
-    );
     let git = if app.has_git {
         vec![worktrees(app, kit, layer), changes_button(app, kit, layer)]
     } else {
@@ -37,8 +29,7 @@ pub fn project_bar(app: &App, kit: &Kit, layer: &mut Vec<El>) -> El {
         .child(projects(app, kit, layer))
         .children(starting)
         .child(slash)
-        .children(git)
-        .children([small_divider(kit), search]);
+        .children(git);
 
     glass::bar_group(bar, kit)
 }
@@ -62,7 +53,7 @@ fn worktrees(app: &App, kit: &Kit, layer: &mut Vec<El>) -> El {
         .item(MenuItem::new("main").checked(false))
         .separator()
         .item(MenuItem::new("New worktree").icon(&icons::PLUS))
-        .item(MenuItem::new("Worktree from pull request").icon(&icons::BRANCH_OUT))
+        .item(MenuItem::new("Worktree from pull request").icon(&icons::MERGED))
         .build(kit, layer)
 }
 

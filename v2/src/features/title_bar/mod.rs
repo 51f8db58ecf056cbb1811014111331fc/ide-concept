@@ -3,10 +3,10 @@ mod project_bar;
 
 use rune::{El, Tx, row};
 use rune_kit::Kit;
-use rune_theme_opencode::icons;
 
 use crate::app::{App, Screen};
 use crate::shared::glass;
+use crate::shared::icons;
 use crate::shared::sizes::TITLE_BAR;
 use crate::shared::widgets::icon_button;
 use layout_switch::layout_switch;
@@ -30,7 +30,22 @@ pub fn title_bar(app: &App, kit: &Kit, layer: &mut Vec<El>) -> El {
     let left = side().pl(WINDOW_BUTTONS - SIDES).child(layout_switch(app, kit));
     let right = side().justify_end().child(tools(app, kit));
 
-    bar.child(left).child(project_bar(app, kit, layer)).child(right)
+    let middle = row().gap(GAP).children([project_bar(app, kit, layer), search(app, kit)]);
+
+    bar.children([left, middle, right])
+}
+
+fn search(app: &App, kit: &Kit) -> El {
+    let button = icon_button(
+        "search",
+        &icons::SEARCH,
+        "Search",
+        app.search.is_open,
+        kit,
+        |app: &mut App, _: &mut Tx| app.open_search(),
+    );
+
+    glass::bar_group(row().h(GROUP_HEIGHT).px(GROUP_PADDING).center_y().child(button), kit)
 }
 
 fn tools(app: &App, kit: &Kit) -> El {
@@ -44,7 +59,7 @@ fn tools(app: &App, kit: &Kit) -> El {
     );
     let agents = icon_button(
         "agents",
-        &icons::CUBE,
+        &icons::AGENT,
         "Agents and skills",
         app.agents.is_open,
         kit,
@@ -52,7 +67,7 @@ fn tools(app: &App, kit: &Kit) -> El {
     );
     let settings = icon_button(
         "settings",
-        &icons::SETTINGS_GEAR,
+        &icons::GEAR,
         "Settings",
         app.settings.is_open,
         kit,

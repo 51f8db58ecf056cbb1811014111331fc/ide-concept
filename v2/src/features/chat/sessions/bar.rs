@@ -3,13 +3,13 @@ use std::time::Duration;
 use rune::{Color, Cx, El, Key, Tx, row, text_input};
 use rune_kit::shell::{TabItem, TabOrientation, TabOverflow, TabReorder, TabStrip};
 use rune_kit::{Kit, Menu, MenuItem, Placement};
-use rune_theme_opencode::icons;
 
 use super::{Renaming, Session, Status};
 use crate::app::{App, Popup};
 use crate::features::chat::status::mood;
 use crate::shared::eyes::eyes;
 use crate::shared::glass;
+use crate::shared::icons;
 use crate::shared::sizes::PANEL_BAR;
 use crate::shared::widgets::{icon_button, small_divider};
 
@@ -36,7 +36,7 @@ pub fn session_bar(app: &App, cx: &mut Cx<App>, kit: &Kit, layer: &mut Vec<El>) 
     );
     let settings = icon_button(
         "session settings",
-        &icons::SLIDERS,
+        &icons::SWITCHES,
         "Model, agent and usage",
         app.chat.shows_settings,
         kit,
@@ -62,9 +62,10 @@ fn tabs(app: &App, cx: &mut Cx<App>, kit: &Kit) -> El {
         .active(Some(sessions.active.as_str()))
         .viewport_width(cx.layout_size(SLOT).map(|[width, _]| width))
         .overflow(TabOverflow::Scroll { fade_width: FADE })
+        .overflow_chevrons(false)
         .row_height(TAB_HEIGHT)
         .gap(TAB_GAP)
-        .close_icon(&icons::XMARK_SMALL)
+        .close_icon(&icons::CLOSE)
         .hover_none(true)
         .fill(Color::TRANSPARENT)
         .drag_state(&sessions.drag, |app: &mut App| &mut app.chat.sessions.drag)
@@ -123,7 +124,7 @@ fn actions(app: &App, kit: &Kit, layer: &mut Vec<El>) -> El {
     let is_open = app.popup == Some(Popup::SessionActions);
     let trigger = icon_button(
         "session actions",
-        &icons::OUTLINE_DOTS,
+        &icons::DOTS,
         "Session actions",
         is_open,
         kit,
@@ -136,7 +137,7 @@ fn actions(app: &App, kit: &Kit, layer: &mut Vec<El>) -> El {
         .open(is_open)
         .on_close(|app: &mut App| app.close_popup(Popup::SessionActions))
         .placement(Placement::BottomEnd)
-        .item(MenuItem::new("Rename").icon(&icons::PENCIL_LINE).on_select(|app: &mut App| {
+        .item(MenuItem::new("Rename").icon(&icons::PENCIL).on_select(|app: &mut App| {
             let active = app.chat.sessions.active.clone();
             app.chat.sessions.start_renaming(&active);
         }))

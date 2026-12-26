@@ -38,12 +38,16 @@ pub fn floating(view: El, kit: &Kit) -> El {
 pub fn tab_strip_kit(kit: &Kit) -> Kit {
     let mut kit = kit.clone();
     kit.c.pressed = Color::TRANSPARENT;
+    // Rune squares the hover off behind the close icon, and only brightens that icon if hover isn't fully clear.
+    kit.c.hover.a = 0.001;
 
     kit
 }
 
 pub fn tab(slot: El, is_active: bool, kit: &Kit) -> El {
-    if is_active { slot.radius(kit.radius.md).fill(kit.c.pressed) } else { slot }
+    let slot = slot.radius(kit.radius.md);
+
+    if is_active { slot.fill(kit.c.pressed) } else { slot.hover(kit.c.hover) }
 }
 
 fn whole_window() -> El {

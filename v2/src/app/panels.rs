@@ -56,7 +56,7 @@ mod tests {
     const WIDTH: f32 = 1344.0;
 
     fn panels(layout: Layout, has_tree: bool) -> Panels {
-        Panels::new(Shares::of(layout, has_tree), &Splits::default(), WIDTH)
+        Panels::new(Shares::of(layout, has_tree, false), &Splits::default(), WIDTH)
     }
 
     #[test]

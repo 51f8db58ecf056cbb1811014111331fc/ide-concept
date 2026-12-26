@@ -36,6 +36,11 @@ impl Default for Explorer {
 }
 
 impl Explorer {
+    #[cfg(test)]
+    pub fn query(&self) -> &str {
+        &self.query.text
+    }
+
     fn has_open_folder(&self) -> bool {
         FOLDERS.iter().any(|folder| self.tree.is_expanded(folder))
     }

@@ -3,7 +3,7 @@ use std::time::Duration;
 use rune::{ColorScheme, Tx};
 
 use super::slide::{Shares, Slide};
-use super::{App, Screen};
+use super::{App, Popup, Screen};
 use crate::features::settings::Theme;
 
 const FRAME: Duration = Duration::from_millis(16);
@@ -19,7 +19,8 @@ impl App {
             return true;
         }
 
-        let shares = Shares::of(self.layout, self.explorer.is_open);
+        let shares =
+            Shares::of(self.layout, self.explorer.is_open, self.popup == Some(Popup::QuickOpen));
 
         if !self.has_started {
             self.slide = Slide::resting(shares);

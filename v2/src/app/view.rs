@@ -1,4 +1,4 @@
-use rune::{Cx, El, col, el, row};
+use rune::{Cursor, Cx, El, col, el, row};
 use rune_kit::Kit;
 use rune_kit::shell::SplitPane;
 
@@ -18,6 +18,8 @@ use crate::shared::glass;
 use crate::shared::sizes::WINDOW_EDGE as EDGE;
 
 pub fn view(app: &App, cx: &mut Cx<App>) -> El {
+    cx.press_cursor(Cursor::Pointer);
+
     let is_at_start = app.screen == Screen::Start;
     let is_dark = match app.settings.theme {
         _ if is_at_start => true,
@@ -46,13 +48,20 @@ pub fn view(app: &App, cx: &mut Cx<App>) -> El {
     let backdrop = if is_at_start { glass::solid_window(is_dark) } else { glass::window(is_dark) };
     let window = el().w_full().h_full().children([backdrop, body]);
 
-    rune_kit::root(window, layer)
+    rune_kit::root(window, layer.into_iter().map(keep_arrow))
+}
+
+/// Popups catch clicks on their own background, which is not a button.
+fn keep_arrow(mut popup: El) -> El {
+    popup.children = std::mem::take(&mut popup.children).into_iter().map(keep_arrow).collect();
+
+    if popup.role_name() == "none" { popup.cursor(Cursor::Default) } else { popup }
 }
 
 fn workspace(app: &App, cx: &mut Cx<App>, kit: &Kit, layer: &mut Vec<El>) -> El {
     let shares = if cx.is_reduced_motion() { app.slide.end() } else { app.slide.at(app.now) };
     let panels = Panels::new(shares, &app.splits, cx.window_size().0 - EDGE * 2.0);
-    let files = files(app, cx, &panels, kit, layer);
+    let files = files(app, cx, &panels, shares.quick_open, kit, layer);
     let chat = panel(app.layout == Layout::Code, layer, |layer| {
         glass::card(chat_panel(app, cx, kit, layer), kit)
     });
@@ -65,12 +74,19 @@ fn workspace(app: &App, cx: &mut Cx<App>, kit: &Kit, layer: &mut Vec<El>) -> El 
     row().w_full().px(EDGE).pb(EDGE).child(strip)
 }
 
-fn files(app: &App, cx: &mut Cx<App>, panels: &Panels, kit: &Kit, layer: &mut Vec<El>) -> El {
+fn files(
+    app: &App,
+    cx: &mut Cx<App>,
+    panels: &Panels,
+    quick_open: f32,
+    kit: &Kit,
+    layer: &mut Vec<El>,
+) -> El {
     let is_hidden = app.layout == Layout::Chat;
     let editor =
         panel(is_hidden, layer, |layer| glass::card(editor_panel(app, cx, kit, layer), kit));
     let tree = panel(is_hidden || !app.explorer.is_open, layer, |layer| {
-        glass::card(explorer_panel(app, kit, layer), kit)
+        glass::card(explorer_panel(app, cx, quick_open, kit, layer), kit)
     });
     let width = panels.files - panels.tree_left;
     let ratio = panels.tree / (width - HANDLE);
@@ -110,4 +126,62 @@ fn split(
         .min_sizes(min_sizes.0, min_sizes.1)
         .on_change(move |app: &mut App, ratio| *ratio_of(&mut app.splits) = ratio)
         .build(kit)
+}
+
+#[cfg(test)]
+mod tests {
+    use rune::{Env, Key, KeyEvent, Mods, Runtime};
+
+    use super::*;
+    use crate::app::Popup;
+
+    fn cursor_at(app: App, point: (f32, f32)) -> Cursor {
+        let mut window = Runtime::new(app, view, (1360.0, 765.0), Env::new(true, 1.0));
+        window.frame(0.0);
+        window.settle_all();
+        window.frame(0.0);
+        window.pointer_move(point.0, point.1);
+
+        window.cursor()
+    }
+
+    #[test]
+    fn only_controls_show_the_hand() {
+        let search = || {
+            let mut app = App::default();
+            app.open_demo().open_search();
+            app
+        };
+        let result = (400.0, 235.0);
+        let empty_footer = (680.0, 614.0);
+        let behind_the_dialog = (680.0, 720.0);
+
+        assert_eq!(cursor_at(search(), result), Cursor::Pointer);
+        assert_eq!(cursor_at(search(), empty_footer), Cursor::Default);
+        assert_eq!(cursor_at(search(), behind_the_dialog), Cursor::Default);
+    }
+
+    #[test]
+    fn quick_open_takes_typing_on_the_first_click_and_closes_on_escape() {
+        let mut app = App::default();
+        app.open_demo();
+        let mut window = Runtime::new(app, view, (1360.0, 765.0), Env::new(true, 1.0));
+        let press = |key| KeyEvent { key, mods: Mods::default() };
+        window.frame(0.0);
+        window.settle_all();
+        window.frame(0.0);
+
+        window.pointer_down(100.0, 63.0);
+        window.pointer_up(100.0, 63.0);
+        window.frame(0.1);
+        assert_eq!(window.state.popup, Some(Popup::QuickOpen));
+
+        window.key(press(Key::Text("s".into())));
+        window.frame(0.2);
+        assert_eq!(window.state.explorer.query(), "s");
+
+        window.key(press(Key::Escape));
+        window.frame(0.3);
+        assert_eq!(window.state.popup, None);
+    }
 }

@@ -1,7 +1,9 @@
 use std::sync::OnceLock;
 
 use rune::Color;
-use rune_kit::{DialogMetrics, Kit, PopoverMetrics, PopupBackdrop, SegmentedLook};
+use rune_kit::{DialogMetrics, Glyphs, Kit, PopoverMetrics, PopupBackdrop, SegmentedLook};
+
+use crate::shared::icons;
 
 const NO_BLUR: f32 = 0.0;
 const CARD_OPACITY: f32 = 0.82;
@@ -70,6 +72,21 @@ fn build(is_dark: bool) -> Kit {
     [kit.c.border_muted, kit.c.border_base, kit.c.border_strong] = glass.borders.map(ink);
     [kit.c.text_muted, kit.c.text_faint] = glass.texts.map(ink);
     [kit.c.icon_muted, kit.c.icon_faint] = glass.icons.map(ink);
+    kit.glyph = Glyphs {
+        check: &icons::CHECK,
+        check_small: &icons::CHECK,
+        chevron_down: &icons::CHEVRON_DOWN,
+        chevron_up: &icons::CHEVRON_UP,
+        caret_right: &icons::CHEVRON_RIGHT,
+        triangle_down: &icons::CHEVRON_DOWN,
+        triangle_right: &icons::CHEVRON_RIGHT,
+        close: &icons::CLOSE,
+        clear: &icons::CLOSE,
+        copy: &icons::COPY,
+        search: &icons::SEARCH,
+        circle_x: &icons::CIRCLE_CLOSE,
+        ..kit.glyph
+    };
     kit.radius.xl = CARD_RADIUS;
     kit.radius.lg = POPUP_RADIUS;
     [kit.c.bg_contrast, kit.c.text_contrast] =

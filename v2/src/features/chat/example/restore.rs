@@ -1,11 +1,10 @@
 use rune::{El, Tx, el, icon, row, text};
 use rune_kit::{Button, ButtonVariant, ControlSize, Dialog, Kit};
-use rune_theme_opencode::icons;
 
 use crate::app::App;
 use crate::project::{ChangedFile, changed_files};
 use crate::shared::colors::accent;
-use crate::shared::icons::file_icon;
+use crate::shared::icons::{self, file_icon};
 use crate::shared::widgets::{SMALL_ICON, card, label, line, muted};
 
 const WIDTH: f32 = 440.0;
@@ -30,7 +29,7 @@ pub fn restored_notice(kit: &Kit) -> El {
         .grow(1.0)
         .min_w(0.0);
     let undo = Button::new("Undo restore")
-        .icon(&icons::OUTLINE_UNDO)
+        .icon(&icons::UNDO)
         .variant(ButtonVariant::Neutral)
         .control_size(ControlSize::Small)
         .on_press(|app: &mut App, _: &mut Tx| app.chat.example.restore = Restore::Idle)
@@ -45,7 +44,7 @@ pub fn restored_notice(kit: &Kit) -> El {
         .radius(kit.radius.lg)
         .fill(kit.c.info.bg)
         .role("status")
-        .child(icon(&icons::RESET, SMALL_ICON).color(accent(kit)).a11y_hidden())
+        .child(icon(&icons::CLOCK, SMALL_ICON).color(accent(kit)).a11y_hidden())
         .children([note, undo])
 }
 

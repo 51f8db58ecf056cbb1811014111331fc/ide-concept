@@ -1,11 +1,10 @@
 use rune::{El, Tx, icon, row, text};
 use rune_kit::{Button, ButtonVariant, ControlSize, Kit, Menu, MenuItem, Placement};
-use rune_theme_opencode::icons;
 
 use super::parts::section;
 use crate::app::App;
 use crate::features::agents::{Agents, Item, OpenMenu};
-use crate::shared::icons::SKILL;
+use crate::shared::icons;
 use crate::shared::widgets::{SMALL_ICON, icon_button};
 
 const GAP: f32 = 6.0;
@@ -30,7 +29,7 @@ fn skill_chip(name: &str, kit: &Kit) -> El {
     let skill = name.to_owned();
     let remove = icon_button(
         "remove",
-        &icons::XMARK_SMALL,
+        &icons::CLOSE,
         &format!("Remove {name}"),
         false,
         kit,
@@ -47,7 +46,7 @@ fn skill_chip(name: &str, kit: &Kit) -> El {
         .center_y()
         .radius(kit.radius.md)
         .fill(kit.c.layer_02)
-        .child(icon(&SKILL, SMALL_ICON).color(kit.c.icon_muted).a11y_hidden())
+        .child(icon(&icons::SKILL, SMALL_ICON).color(kit.c.icon_muted).a11y_hidden())
         .child(text(name.to_owned()).font(kit.ty.ui).color(kit.c.text_base).nowrap())
         .child(remove)
 }
@@ -70,10 +69,12 @@ fn add_skill(agents: &Agents, rest: &[&Item], kit: &Kit, menus: &mut Vec<El>) ->
         .fold(menu, |menu, skill| {
             let name = skill.name.clone();
 
-            menu.item(MenuItem::new(name.clone()).icon(&SKILL).on_select(move |app: &mut App| {
-                let name = name.clone();
-                app.agents.change(|item| item.profile.skills.push(name));
-            }))
+            menu.item(MenuItem::new(name.clone()).icon(&icons::SKILL).on_select(
+                move |app: &mut App| {
+                    let name = name.clone();
+                    app.agents.change(|item| item.profile.skills.push(name));
+                },
+            ))
         })
         .build(kit, menus)
 }

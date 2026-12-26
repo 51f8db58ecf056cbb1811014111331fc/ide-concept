@@ -1,4 +1,4 @@
-use rune::{El, ScrollSpec, Tx, col, row, text, text_input};
+use rune::{Cursor, El, ScrollSpec, Tx, col, row, text, text_input};
 use rune_kit::Kit;
 
 use super::{INPUT, OUTPUT};
@@ -22,6 +22,7 @@ pub fn output(app: &App, kit: &Kit) -> El {
         .pb(GAP)
         .scroll(ScrollSpec::stick_bottom())
         .on_press(|_: &mut App, tx: &mut Tx| tx.focus(INPUT, false))
+        .cursor(Cursor::Text)
         .children(app.terminal.lines.iter().map(|line| line_view(line, kit)))
         .child(input)
 }

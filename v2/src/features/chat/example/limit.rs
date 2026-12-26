@@ -1,9 +1,9 @@
 use rune::{El, Tx, row, text};
 use rune_kit::{Button, ButtonVariant, Kit};
-use rune_theme_opencode::icons;
 
 use crate::app::App;
 use crate::shared::eyes::{Mood, eyes};
+use crate::shared::icons;
 use crate::shared::widgets::card;
 
 const GAP: f32 = 6.0;
@@ -21,7 +21,7 @@ pub fn limit_card(app: &App, kit: &Kit) -> El {
         .color(kit.c.text_muted)
         .wrap();
     let switch = Button::new("Switch model")
-        .icon(&icons::MODELS)
+        .icon(&icons::LAYERS)
         .variant(ButtonVariant::Neutral)
         .on_press(|app: &mut App, _: &mut Tx| app.chat.shows_settings = true)
         .build(kit);

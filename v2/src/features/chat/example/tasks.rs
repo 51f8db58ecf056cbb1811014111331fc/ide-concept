@@ -1,10 +1,10 @@
 use rune::{El, el, icon, row, text};
 use rune_kit::Kit;
-use rune_theme_opencode::icons;
 
 use super::steps::{StepGroup, group, summary};
 use crate::app::App;
 use crate::shared::colors::added;
+use crate::shared::icons;
 use crate::shared::widgets::CHIP_RADIUS;
 
 const BOX: f32 = 14.0;
@@ -30,7 +30,7 @@ fn task_row(task: &str, is_done: bool, kit: &Kit) -> El {
     let color = if is_done { kit.c.text_muted } else { kit.c.text_base };
     let mark = el().size(BOX, BOX).radius(CHIP_RADIUS);
     let mark = if is_done {
-        let check = icon(&icons::CHECK_SMALL, BOX).color(kit.c.bg_base);
+        let check = icon(&icons::CHECK, BOX).color(kit.c.bg_base);
 
         mark.fill(added(kit)).center().child(check)
     } else {

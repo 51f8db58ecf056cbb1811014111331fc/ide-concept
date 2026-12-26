@@ -1,10 +1,10 @@
 use rune::{El, ScrollSpec, Tx, col, el, row, text};
 use rune_kit::Kit;
-use rune_theme_opencode::icons;
 
 use super::sections::{Section, Setting};
 use super::window::{HEADER, PADDING, drag_window};
 use crate::app::App;
+use crate::shared::icons;
 use crate::shared::widgets::{icon_button, label, line, muted};
 
 pub const PAGE: &str = "settings page";
@@ -48,7 +48,7 @@ pub fn page(app: &App, sections: Vec<Section>, kit: &Kit) -> El {
 fn header(kit: &Kit) -> El {
     let close = icon_button(
         "close settings",
-        &icons::XMARK_SMALL,
+        &icons::CLOSE,
         "Close settings",
         false,
         kit,

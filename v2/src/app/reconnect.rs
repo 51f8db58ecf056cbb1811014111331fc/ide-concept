@@ -1,9 +1,9 @@
 use rune::{El, Tx, el, row, text};
 use rune_kit::{Button, ButtonVariant, ControlSize, Kit};
-use rune_theme_opencode::icons;
 
 use super::{App, Connection};
 use crate::shared::colors::modified;
+use crate::shared::icons;
 use crate::shared::sizes::WINDOW_EDGE;
 
 const HEIGHT: f32 = 36.0;

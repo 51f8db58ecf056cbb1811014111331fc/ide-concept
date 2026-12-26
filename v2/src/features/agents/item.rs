@@ -1,7 +1,6 @@
 use rune::Icon;
-use rune_theme_opencode::icons;
 
-use crate::shared::icons::SKILL;
+use crate::shared::icons;
 
 #[derive(Clone, Copy, Default, PartialEq, Debug)]
 pub enum Kind {
@@ -20,8 +19,8 @@ impl Kind {
 
     pub fn icon(self) -> &'static Icon {
         match self {
-            Self::Agent => &icons::CUBE,
-            Self::Skill => &SKILL,
+            Self::Agent => &icons::AGENT,
+            Self::Skill => &icons::SKILL,
         }
     }
 }

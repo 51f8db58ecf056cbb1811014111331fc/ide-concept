@@ -3,12 +3,11 @@ use rune_kit::{
     Button, ButtonVariant, Checkbox, ControlSize, IconButton, IconButtonVariant, Kit, Menu,
     MenuItem, Placement, TextInput,
 };
-use rune_theme_opencode::icons;
 
 use crate::app::{App, Popup};
 use crate::project::{BRANCH, ChangedFile, changed_files, line_counts, name_of};
 use crate::shared::colors::{added, modified};
-use crate::shared::icons::file_icon;
+use crate::shared::icons::{self, file_icon};
 use crate::shared::rows::{menu_row, pressable_row};
 use crate::shared::widgets::{label, line, muted, small_icon};
 
@@ -68,7 +67,7 @@ fn commit_button(app: &App, kit: &Kit) -> El {
     let (title, image) = if app.git.pushes_too {
         ("Commit & Push", &icons::ARROW_UP)
     } else {
-        ("Commit", &icons::CHECK_SMALL)
+        ("Commit", &icons::CHECK)
     };
 
     Button::new(title)

@@ -1,8 +1,9 @@
-use rune::{El, Tx, col, el, row, text};
+use rune::{El, Icon, Tx, col, el, row, text};
 use rune_kit::{Button, ButtonVariant, ControlSize, Kit};
 
 use super::steps::{StepGroup, group, step, summary};
 use crate::app::App;
+use crate::shared::icons;
 use crate::shared::widgets::card;
 
 const GAP: f32 = 6.0;
@@ -32,9 +33,10 @@ pub fn permission_step(app: &App, kit: &Kit) -> El {
 }
 
 fn permission_card(kit: &Kit) -> El {
-    let button = |title: &str, variant, permission| {
+    let button = |title: &str, icon: &'static Icon, variant, permission| {
         Button::new(title)
             .variant(variant)
+            .icon(icon)
             .control_size(ControlSize::Regular)
             .on_press(move |app: &mut App, _: &mut Tx| app.chat.answer(permission))
             .build(kit)
@@ -42,9 +44,9 @@ fn permission_card(kit: &Kit) -> El {
     let question =
         text("Allow the agent to run this command?").font(kit.ty.body).color(kit.c.text_base);
     let buttons = row().gap(GAP).children([
-        button("Allow once", ButtonVariant::Contrast, Permission::Once),
-        button("Always allow", ButtonVariant::Neutral, Permission::Always),
-        button("Deny", ButtonVariant::Ghost, Permission::Denied),
+        button("Allow once", &icons::CHECK, ButtonVariant::Contrast, Permission::Once),
+        button("Always allow", &icons::CHECK_ALL, ButtonVariant::Neutral, Permission::Always),
+        button("Deny", &icons::CLOSE, ButtonVariant::Ghost, Permission::Denied),
     ]);
 
     card(kit).padding(CARD_PADDING).gap(CARD_GAP).children([question, command_line(kit), buttons])

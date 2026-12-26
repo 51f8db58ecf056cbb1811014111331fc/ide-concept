@@ -10,32 +10,69 @@ pub fn file_icon(path: &str, kit: &Kit) -> El {
     icon(file_type.icon(), FILE_ICON).color(file_type.color(kit.dark)).a11y_hidden()
 }
 
-pub static FOLD_ALL: Icon = Icon {
-    name: "fold-all",
-    view: 20.0,
-    body: r#"<path d="M6.5 3.5 10 7l3.5-3.5M6.5 16.5 10 13l3.5 3.5" stroke="currentColor" fill="none"/>"#,
-};
+// From Pierre (github.com/pierrecomputer/icons), licence in assets/icons/LICENSE.
+// Changed to take the text colour, and some are turned to point another way.
+// The agent icon is Pierre's rounded square with Bo's eyes inside.
+macro_rules! pierre {
+    ($($name:ident = $file:literal,)*) => {
+        $(pub static $name: Icon =
+            Icon::svg($file, include_str!(concat!("../../assets/icons/", $file, ".svg")));)*
+    };
+}
 
-pub static UNFOLD_ALL: Icon = Icon {
-    name: "unfold-all",
-    view: 20.0,
-    body: r#"<path d="M6.5 7 10 3.5 13.5 7M6.5 13l3.5 3.5 3.5-3.5" stroke="currentColor" fill="none"/>"#,
-};
-
-pub static ARROW_DOWN: Icon = Icon {
-    name: "arrow-down",
-    view: 20.0,
-    body: r#"<path d="M10 3.5v13M5 11.5l5 5 5-5" stroke="currentColor" fill="none"/>"#,
-};
-
-pub static CLOCK: Icon = Icon {
-    name: "clock",
-    view: 20.0,
-    body: r#"<circle cx="10" cy="10" r="7.5" stroke="currentColor" fill="none"/><path d="M10 5.5V10l3 2" stroke="currentColor" fill="none"/>"#,
-};
-
-pub static SKILL: Icon = Icon {
-    name: "skill",
-    view: 20.0,
-    body: r#"<path d="M10 5.5C8.4 4.2 5.9 3.7 2.5 3.9v11.4c3.4-.2 5.9.3 7.5 1.6 1.6-1.3 4.1-1.8 7.5-1.6V3.9C14.1 3.7 11.6 4.2 10 5.5ZM10 5.5v11.4" stroke-linejoin="round" stroke="currentColor" fill="none"/>"#,
-};
+pierre! {
+    AGENT = "agent",
+    ARCHIVE = "box-tape",
+    ARROW_DOWN = "arrow-down",
+    ARROW_LEFT = "arrow-left",
+    ARROW_RIGHT = "arrow-right",
+    ARROW_UP = "arrow-up",
+    BRANCH = "branch",
+    CHECK = "check",
+    CHECK_ALL = "check-check",
+    CHECKLIST = "list-check",
+    CHEVRON_DOWN = "chevron-down",
+    CHEVRON_LEFT = "chevron-left",
+    CHEVRON_RIGHT = "chevron-right",
+    CHEVRON_UP = "chevron-up",
+    CIRCLE_CLOSE = "circle-x",
+    CLOCK = "clock-arrow",
+    CLOSE = "x",
+    CODE = "code",
+    CODE_LINES = "code-block",
+    COMMAND = "terminal-bash",
+    COMMENT = "comment",
+    COMMIT = "commit-arrow",
+    COPY = "copy",
+    DOTS = "ellipsis",
+    DOWNLOAD = "download",
+    EYE = "eye",
+    FILE = "file-text",
+    FILE_TREE = "file-tree",
+    FILTER = "filter",
+    FOLDER = "folder",
+    FOLDER_PLUS = "folder-plus",
+    FOLD_ALL = "chevrons-close",
+    GEAR = "gear",
+    GITHUB = "github",
+    IMAGE = "image",
+    LAYERS = "layers",
+    MERGED = "merged",
+    PENCIL = "pencil",
+    PLUS = "plus",
+    REFRESH = "refresh",
+    REVIEW = "diffstat",
+    SEARCH = "search",
+    SIDEBAR = "sidebar-left",
+    SIDE_BY_SIDE = "sidebar-right",
+    SKILL = "extensions",
+    SPLIT = "diff-split",
+    STOP = "squircle",
+    SWITCHES = "switches",
+    TERMINAL = "terminal",
+    TEXT_WRAP = "word-wrap",
+    TRASH = "trash",
+    UNDO = "reply",
+    UNFOLD_ALL = "chevrons",
+    WORKFLOW = "workflow",
+}

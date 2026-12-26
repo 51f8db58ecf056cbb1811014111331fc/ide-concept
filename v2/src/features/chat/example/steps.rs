@@ -1,8 +1,8 @@
 use rune::{El, Tx, col, el, icon, row, text};
 use rune_kit::Kit;
-use rune_theme_opencode::icons;
 
 use crate::app::App;
+use crate::shared::icons;
 use crate::shared::widgets::{CHIP_RADIUS, SMALL_ICON};
 
 const GAP: f32 = 6.0;

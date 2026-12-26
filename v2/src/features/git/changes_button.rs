@@ -1,6 +1,5 @@
 use rune::{El, Tx, col, el, row};
 use rune_kit::{Kit, Placement, Popover};
-use rune_theme_opencode::icons;
 
 use super::commit_panel::commit_panel;
 use super::push_panel::push_panel;
@@ -8,6 +7,7 @@ use super::push_status::{pushed, pushing};
 use super::{PUSH_SECONDS, Phase};
 use crate::app::{App, Popup};
 use crate::project::changed_files;
+use crate::shared::icons;
 use crate::shared::widgets::{muted, small_icon};
 
 const PANEL_WIDTH: f32 = 380.0;

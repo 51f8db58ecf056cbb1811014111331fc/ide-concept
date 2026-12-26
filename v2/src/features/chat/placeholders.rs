@@ -1,10 +1,10 @@
 use rune::{Align, El, Tx, col, row, text};
 use rune_kit::{Button, ButtonVariant, Kit};
-use rune_theme_opencode::icons;
 
 use crate::app::{App, ModelStatus};
 use crate::project;
 use crate::shared::eyes::{Mood, eyes};
+use crate::shared::icons;
 use crate::shared::run_options::MODELS;
 
 const BIG_EYES: f32 = 64.0;
@@ -41,7 +41,7 @@ pub fn starting(app: &App, kit: &Kit) -> El {
 
 pub fn model_gone(app: &App, kit: &Kit) -> El {
     let choose = Button::new("Switch model")
-        .icon(&icons::MODELS)
+        .icon(&icons::LAYERS)
         .variant(ButtonVariant::Contrast)
         .on_press(|app: &mut App, _: &mut Tx| app.chat.shows_settings = true)
         .build(kit);

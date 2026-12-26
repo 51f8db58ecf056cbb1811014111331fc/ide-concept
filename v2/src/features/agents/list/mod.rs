@@ -2,12 +2,12 @@ mod toolbar;
 
 use rune::{El, ScrollSpec, Tx, col, el, icon, row, text};
 use rune_kit::Kit;
-use rune_theme_opencode::icons;
 
 use super::form::{NAME, project_input};
 use super::projects::Adding;
 use super::{Agents, Item, Kind};
 use crate::app::App;
+use crate::shared::icons;
 use crate::shared::rows::pressable_row;
 use crate::shared::widgets::{SMALL_ICON, icon_button, line, muted};
 use toolbar::toolbar;

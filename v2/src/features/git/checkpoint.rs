@@ -1,12 +1,12 @@
 use rune::{Color, El, Icon, Tx, col, el, icon, row, text};
 use rune_kit::{Button, ButtonVariant, ControlSize, Kit};
-use rune_theme_opencode::icons;
 
 use super::commit_panel::message_field;
 use super::{Git, Phase};
 use crate::app::App;
 use crate::project::{changed_files, line_counts};
 use crate::shared::colors::{accent, added};
+use crate::shared::icons;
 use crate::shared::widgets::{SMALL_ICON, card, label, muted};
 
 const PADDING: f32 = 10.0;

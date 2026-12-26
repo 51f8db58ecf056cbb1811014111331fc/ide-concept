@@ -1,6 +1,5 @@
 use rune::{Cx, El, Tx, col, el, row};
 use rune_kit::{Button, ButtonVariant, ControlSize, Dialog, Kit};
-use rune_theme_opencode::icons;
 
 use super::actions::actions;
 use super::field::field;
@@ -9,6 +8,7 @@ use super::result_list::result_list;
 use super::results::{Found, results};
 use super::target::go_to;
 use crate::app::App;
+use crate::shared::icons;
 use crate::shared::widgets::{line, muted, small_divider, small_icon};
 
 const WIDTH: f32 = 880.0;
@@ -71,7 +71,7 @@ fn footer(app: &App, count: usize, current: Option<&Found>, kit: &Kit, menus: &m
     let Some(found) = current else { return bar };
     let target = found.target.clone();
     let run = Button::new(target.verb())
-        .trailing(small_icon(&icons::ENTER, kit))
+        .trailing(small_icon(&icons::ARROW_RIGHT, kit))
         .variant(ButtonVariant::Ghost)
         .control_size(ControlSize::Small)
         .on_press(move |app: &mut App, _: &mut Tx| go_to(app, &target))

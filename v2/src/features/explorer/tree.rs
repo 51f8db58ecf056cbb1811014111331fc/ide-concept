@@ -1,11 +1,12 @@
 use rune::El;
 use rune_kit::{FileNode, Kit, Tree, TreeStyle};
-use rune_theme_opencode::{icons, tree_icons};
+use rune_theme_opencode::tree_icons;
 
 use super::MenuTarget;
 use crate::app::App;
 use crate::project::{Activity, activity_badge, activity_of};
 use crate::shared::colors::{added, modified};
+use crate::shared::icons;
 
 const ROW_HEIGHT: f32 = 26.0;
 const INDENT: f32 = 18.0;

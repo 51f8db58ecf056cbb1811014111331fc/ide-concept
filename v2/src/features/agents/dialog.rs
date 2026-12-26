@@ -2,12 +2,12 @@ use rune::{Cx, El, Tx, col, el, icon, row, text};
 use rune_kit::{
     Button, ButtonVariant, ControlSize, Dialog, Kit, Menu, MenuItem, Placement, Switch,
 };
-use rune_theme_opencode::icons;
 
 use super::form::item_form;
 use super::list::item_list;
 use super::{Agents, Item, Kind, OpenMenu};
 use crate::app::App;
+use crate::shared::icons;
 use crate::shared::widgets::{SMALL_ICON, icon_button, line, muted, small_divider, small_icon};
 
 const SIZE: [f32; 2] = [1040.0, 720.0];
@@ -70,7 +70,7 @@ fn empty_page(kit: &Kit) -> [El; 3] {
 fn header(content: impl IntoIterator<Item = El>, kit: &Kit) -> El {
     let close = icon_button(
         "close agents",
-        &icons::XMARK_SMALL,
+        &icons::CLOSE,
         "Close",
         false,
         kit,
@@ -106,7 +106,7 @@ fn draft_actions(agents: &Agents, kind: Kind, kit: &Kit) -> Vec<El> {
 }
 
 fn saved_actions(agents: &Agents, item: &Item, kit: &Kit, menus: &mut Vec<El>) -> Vec<El> {
-    let saved = [small_icon(&icons::CHECK_SMALL, kit), muted("Saved", kit)];
+    let saved = [small_icon(&icons::CHECK, kit), muted("Saved", kit)];
     let switch = (item.kind == Kind::Agent).then(|| use_switch(item, kit));
 
     saved.into_iter().chain(switch).chain([more_menu(agents, item.kind, kit, menus)]).collect()
@@ -121,14 +121,10 @@ fn use_switch(item: &Item, kit: &Kit) -> El {
 }
 
 fn more_menu(agents: &Agents, kind: Kind, kit: &Kit, menus: &mut Vec<El>) -> El {
-    let trigger = icon_button(
-        "more",
-        &icons::OUTLINE_DOTS,
-        "More",
-        false,
-        kit,
-        |app: &mut App, _: &mut Tx| app.agents.toggle(OpenMenu::More),
-    );
+    let trigger =
+        icon_button("more", &icons::DOTS, "More", false, kit, |app: &mut App, _: &mut Tx| {
+            app.agents.toggle(OpenMenu::More)
+        });
 
     Menu::new("agent actions")
         .label("More")

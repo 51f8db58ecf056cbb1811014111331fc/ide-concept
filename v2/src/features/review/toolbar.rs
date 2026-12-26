@@ -1,10 +1,10 @@
 use rune::{El, Icon, Tx, col, el, row};
 use rune_kit::{Button, ButtonVariant, ControlSize, Kit, Menu, MenuItem, Placement};
-use rune_theme_opencode::icons;
 
 use super::{Answer, Review, Scope};
 use crate::app::{App, Popup};
 use crate::project::line_counts;
+use crate::shared::icons;
 use crate::shared::widgets::{icon_button, line, muted, small_divider, small_icon};
 
 const HEIGHT: f32 = 36.0;
@@ -19,10 +19,10 @@ pub fn toolbar(app: &App, kit: &Kit, layer: &mut Vec<El>) -> El {
         0 => "All reviewed".to_owned(),
         pending => format!("{pending} to review"),
     };
-    let undo = answer_button("Undo all", &icons::OUTLINE_UNDO, ButtonVariant::Neutral)
+    let undo = answer_button("Undo all", &icons::UNDO, ButtonVariant::Neutral)
         .on_press(|app: &mut App, _: &mut Tx| app.review.answer_all(Answer::Undone))
         .build(kit);
-    let keep = answer_button("Keep all", &icons::CHECK_SMALL, ButtonVariant::Contrast)
+    let keep = answer_button("Keep all", &icons::CHECK, ButtonVariant::Contrast)
         .on_press(|app: &mut App, _: &mut Tx| app.review.answer_all(Answer::Kept))
         .build(kit);
     let bar = row()

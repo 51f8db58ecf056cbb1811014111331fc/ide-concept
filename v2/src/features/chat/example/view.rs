@@ -1,6 +1,5 @@
 use rune::{El, Link, Tx, col, rich, row};
 use rune_kit::{Button, ButtonVariant, ControlSize, Kit};
-use rune_theme_opencode::icons;
 
 use super::edits::edits;
 use super::limit::limit_card;
@@ -15,6 +14,7 @@ use crate::features::chat::sessions::{Session, Status};
 use crate::features::chat::status::status_row;
 use crate::features::git::checkpoint_card;
 use crate::shared::eyes::Mood;
+use crate::shared::icons;
 
 const GAP: f32 = 16.0;
 const RESTORE_GAP: f32 = 4.0;
@@ -47,7 +47,7 @@ pub fn example(app: &App, session: &Session, kit: &Kit) -> El {
 
 fn request(kit: &Kit) -> El {
     let restore = Button::new("Restore files")
-        .icon(&icons::RESET)
+        .icon(&icons::CLOCK)
         .variant(ButtonVariant::GhostMuted)
         .control_size(ControlSize::Small)
         .on_press(|app: &mut App, _: &mut Tx| app.chat.example.restore = Restore::Asking)

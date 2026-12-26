@@ -1,9 +1,9 @@
 use rune::{El, Tx, el, icon, row, text};
 use rune_kit::Kit;
-use rune_theme_opencode::icons;
 
 use crate::app::App;
 use crate::shared::colors::{accent, added, tint};
+use crate::shared::icons;
 use crate::shared::widgets::{SMALL_ICON, chip};
 
 const WIDTH: f32 = 146.0;
@@ -37,7 +37,7 @@ pub fn pushed(sha: &str, kit: &Kit) -> El {
     let sha = sha.to_owned();
     let label = text(format!("Pushed {sha}")).font(kit.ty.small).color(color).nowrap();
 
-    chip([icon(&icons::CHECK_SMALL, SMALL_ICON).color(color), label], kit)
+    chip([icon(&icons::CHECK, SMALL_ICON).color(color), label], kit)
         .h(HEIGHT)
         .mx(SIDES)
         .fill(tint(color))

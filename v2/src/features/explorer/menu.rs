@@ -1,8 +1,8 @@
 use rune::El;
 use rune_kit::{Kit, Menu, MenuItem};
-use rune_theme_opencode::icons;
 
 use crate::app::App;
+use crate::shared::icons;
 
 pub fn tree_menu(app: &App, kit: &Kit, layer: &mut Vec<El>) {
     let Some(target) = &app.explorer.menu else { return };
@@ -15,8 +15,8 @@ pub fn tree_menu(app: &App, kit: &Kit, layer: &mut Vec<El>) {
 
     if is_folder {
         menu = menu
-            .item(MenuItem::new("New file").icon(&icons::FILE_DOCUMENT))
-            .item(MenuItem::new("New folder").icon(&icons::FOLDER_ADD_LEFT));
+            .item(MenuItem::new("New file").icon(&icons::FILE))
+            .item(MenuItem::new("New folder").icon(&icons::FOLDER_PLUS));
     }
 
     if is_folder && target.path.is_some() {
@@ -25,7 +25,7 @@ pub fn tree_menu(app: &App, kit: &Kit, layer: &mut Vec<El>) {
 
     if target.path.is_some() {
         menu = menu
-            .item(MenuItem::new("Rename").icon(&icons::PENCIL_LINE))
+            .item(MenuItem::new("Rename").icon(&icons::PENCIL))
             .item(MenuItem::new("Delete").icon(&icons::TRASH).danger(true));
     }
 

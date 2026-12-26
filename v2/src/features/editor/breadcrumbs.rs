@@ -1,10 +1,9 @@
 use rune::{El, Tx, col, icon, row};
 use rune_kit::{Button, ButtonVariant, ControlSize, Kit, Placement, Popover};
-use rune_theme_opencode::icons;
 
 use crate::app::{App, Popup};
 use crate::project::{self, Activity, activity_of, children_of, folder_of, line_counts, name_of};
-use crate::shared::icons::file_icon;
+use crate::shared::icons::{self, file_icon};
 use crate::shared::rows::menu_row;
 use crate::shared::widgets::{SMALL_ICON, line, small_icon};
 

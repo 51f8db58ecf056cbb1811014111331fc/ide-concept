@@ -1,8 +1,8 @@
 use rune::{El, Tx, col, row, text};
 use rune_kit::{Button, ButtonVariant, ControlSize, Kit, Placement, Popover};
-use rune_theme_opencode::icons;
 
 use crate::app::{App, Popup};
+use crate::shared::icons;
 
 const WIDTH: f32 = 340.0;
 const PADDING: f32 = 14.0;

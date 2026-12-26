@@ -1,10 +1,10 @@
 use rune::{Color, El};
 use rune_kit::{Kit, SegmentedControl, SegmentedLook, SegmentedMetrics};
-use rune_theme_opencode::icons;
 
 use super::{GROUP_HEIGHT, GROUP_PADDING};
 use crate::app::{App, Layout};
 use crate::shared::glass;
+use crate::shared::icons;
 
 const SEGMENT_WIDTH: f32 = 36.0;
 const SEGMENT_GAP: f32 = 2.0;
@@ -15,7 +15,7 @@ pub fn layout_switch(app: &App, kit: &Kit) -> El {
     let chat = chat_label(app);
     let items = [
         ("Code layout", &icons::CODE),
-        ("Split layout", &icons::SPLIT),
+        ("Split layout", &icons::SIDE_BY_SIDE),
         (chat.as_str(), &icons::COMMENT),
     ];
     let control = SegmentedControl::icons_only(&items, selected)

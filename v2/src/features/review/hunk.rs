@@ -1,6 +1,5 @@
 use rune::{El, Tx, col, el, row, text};
 use rune_kit::{ButtonVariant, Kit};
-use rune_theme_opencode::icons;
 
 use super::diff::Hunk;
 use super::lines::{LINE_NUMBER, diff_lines};
@@ -8,6 +7,7 @@ use super::toolbar::answer_button;
 use super::{Answer, Review};
 use crate::app::App;
 use crate::shared::colors::added;
+use crate::shared::icons;
 use crate::shared::widgets::{line, muted};
 
 pub const HUNK_MARGIN: f32 = 4.0;
@@ -57,8 +57,8 @@ fn hunk_buttons(id: usize, answer: Answer, kit: &Kit) -> Vec<El> {
 
     if answer == Answer::Pending {
         return vec![
-            button("Undo", &icons::OUTLINE_UNDO, ButtonVariant::Ghost, Answer::Undone),
-            button("Keep", &icons::CHECK_SMALL, ButtonVariant::Neutral, Answer::Kept),
+            button("Undo", &icons::UNDO, ButtonVariant::Ghost, Answer::Undone),
+            button("Keep", &icons::CHECK, ButtonVariant::Neutral, Answer::Kept),
         ];
     }
 
@@ -68,5 +68,5 @@ fn hunk_buttons(id: usize, answer: Answer, kit: &Kit) -> Vec<El> {
         muted("Undone, file restored", kit)
     };
 
-    vec![status, button("Change", &icons::PENCIL_LINE, ButtonVariant::Ghost, Answer::Pending)]
+    vec![status, button("Change", &icons::PENCIL, ButtonVariant::Ghost, Answer::Pending)]
 }

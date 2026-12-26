@@ -54,6 +54,7 @@ assemble_app() {
   mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
   cp "$NEUTRAL_FOLDER/target/release/$PROGRAM" "$APP/Contents/MacOS/"
   cp -R assets/film "$APP/Contents/Resources/"
+  cp assets/icons/LICENSE "$APP/Contents/Resources/pierre-icons-license.txt"
   write_info
   xcrun actool "assets/$ICON.icon" --compile "$APP/Contents/Resources" --app-icon "$ICON" \
     --platform macosx --minimum-deployment-target "$MACOS" --target-device mac \

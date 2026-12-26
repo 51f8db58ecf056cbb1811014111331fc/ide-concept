@@ -3,9 +3,9 @@ mod welcome;
 
 use rune::{El, Tx, col, el, row, text};
 use rune_kit::{Button, ButtonVariant, Dialog, Kit};
-use rune_theme_opencode::icons;
 
 use crate::app::App;
+use crate::shared::icons;
 use permissions::choose_permissions;
 use welcome::welcome;
 
@@ -49,7 +49,7 @@ fn footer(step: usize, kit: &Kit) -> El {
         .checked_sub(1)
         .map(|previous| button("Back", &icons::ARROW_LEFT, ButtonVariant::Ghost, Some(previous)));
     let next = if step + 1 == STEPS {
-        button("Start", &icons::CHECK_SMALL, ButtonVariant::Contrast, None)
+        button("Start", &icons::CHECK, ButtonVariant::Contrast, None)
     } else {
         button("Continue", &icons::ARROW_RIGHT, ButtonVariant::Contrast, Some(step + 1))
     };

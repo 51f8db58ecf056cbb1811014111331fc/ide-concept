@@ -1,6 +1,5 @@
 use rune::{El, ScrollSpec, Tx, col, el, icon, row, text};
 use rune_kit::Kit;
-use rune_theme_opencode::icons;
 
 use super::results::Found;
 use super::target::{Target, go_to};
@@ -8,7 +7,7 @@ use crate::app::App;
 use crate::features::chat::Status;
 use crate::project::{Activity, activity_of, line_counts};
 use crate::shared::colors::{accent, modified};
-use crate::shared::icons::file_icon;
+use crate::shared::icons::{self, file_icon};
 use crate::shared::widgets::{SMALL_ICON, muted, tile};
 
 const GAP: f32 = 8.0;

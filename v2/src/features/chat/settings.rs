@@ -1,10 +1,10 @@
 use rune::{El, Tx, col, el, row, text};
 use rune_kit::{Kit, Progress};
-use rune_theme_opencode::icons;
 
 use crate::app::{App, ModelStatus};
 use crate::shared::controls::{Dropdown, Segments};
 use crate::shared::glass;
+use crate::shared::icons;
 use crate::shared::run_options::{AGENTS, MODELS, PERMISSIONS, REASONING};
 use crate::shared::widgets::{icon_button, label, line, muted};
 
@@ -43,7 +43,7 @@ pub fn session_settings(app: &App, kit: &Kit, layer: &mut Vec<El>) -> El {
 fn header(kit: &Kit) -> El {
     let close = icon_button(
         "close session settings",
-        &icons::XMARK_SMALL,
+        &icons::CLOSE,
         "Close session settings",
         false,
         kit,

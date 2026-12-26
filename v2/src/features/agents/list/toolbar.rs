@@ -1,11 +1,11 @@
 use rune::{El, Key, KeyEvent, Tx, el, row, text};
 use rune_kit::{Kit, Menu, MenuItem, Placement, TextInput};
-use rune_theme_opencode::icons;
 
 use crate::app::App;
 use crate::features::agents::dialog::HEADER;
 use crate::features::agents::projects::{Adding, Filter};
 use crate::features::agents::{Agents, OpenMenu};
+use crate::shared::icons;
 use crate::shared::widgets::icon_button;
 
 const PADDING: f32 = 8.0;
@@ -20,7 +20,7 @@ pub fn toolbar(agents: &Agents, kit: &Kit, menus: &mut Vec<El>) -> El {
     let title = text("Agents and skills").font(kit.ty.ui_medium).color(kit.c.text_base);
     let search = icon_button(
         "search agents",
-        &icons::MAGNIFYING_GLASS,
+        &icons::SEARCH,
         "Search",
         false,
         kit,
@@ -34,7 +34,7 @@ fn search(agents: &Agents, kit: &Kit) -> [El; 2] {
     let input = TextInput::new(&agents.query)
         .label("Search agents and skills")
         .placeholder("Search")
-        .leading_icon(&icons::MAGNIFYING_GLASS)
+        .leading_icon(&icons::SEARCH)
         .width(None)
         .autofocus()
         .on_edit(|app: &mut App| &mut app.agents.query)
@@ -52,7 +52,7 @@ fn search(agents: &Agents, kit: &Kit) -> [El; 2] {
         .min_w(0.0);
     let close = icon_button(
         "close search",
-        &icons::XMARK_SMALL,
+        &icons::CLOSE,
         "Close search",
         false,
         kit,
@@ -65,7 +65,7 @@ fn search(agents: &Agents, kit: &Kit) -> [El; 2] {
 fn filter_menu(agents: &Agents, kit: &Kit, menus: &mut Vec<El>) -> El {
     let trigger = icon_button(
         "filter agents",
-        &icons::OUTLINE_SLIDERS,
+        &icons::FILTER,
         &format!("Show: {}", agents.filter.title()),
         agents.filter != Filter::All,
         kit,

@@ -1,12 +1,12 @@
 use rune::{Cursor, Cx, Drag, El, Icon, Phase, Tx, col, el, icon, row, text};
 use rune_kit::Kit;
-use rune_theme_opencode::icons;
 
 use super::output::output;
 use super::rect::Rect;
 use crate::app::App;
 use crate::project;
 use crate::shared::glass;
+use crate::shared::icons;
 use crate::shared::widgets::icon_button;
 
 const HEADER: f32 = 34.0;
@@ -43,7 +43,7 @@ fn header(window: [f32; 2], kit: &Kit) -> El {
     let title = text(project::PATH).font(kit.ty.small).color(kit.c.text_muted).nowrap();
     let close = icon_button(
         "close terminal",
-        &icons::XMARK_SMALL,
+        &icons::CLOSE,
         "Close terminal",
         false,
         kit,

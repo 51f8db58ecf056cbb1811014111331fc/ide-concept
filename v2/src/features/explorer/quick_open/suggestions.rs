@@ -1,9 +1,8 @@
 use rune::Icon;
-use rune_theme_opencode::icons;
 
 use super::related::RELATED;
 use crate::project::{FILES, files_read, name_of};
-use crate::shared::icons::CLOCK;
+use crate::shared::icons;
 
 const MAX_RECENT: usize = 5;
 
@@ -17,7 +16,7 @@ pub fn suggestions(query: &str, active: Option<&str>, history: &[String]) -> Vec
     let mut groups = if query.is_empty() {
         without_a_query(active, history)
     } else {
-        vec![group("Files", &icons::MAGNIFYING_GLASS, matching(query))]
+        vec![group("Files", &icons::SEARCH, matching(query))]
     };
     groups.retain(|group| !group.files.is_empty());
 
@@ -31,12 +30,12 @@ fn without_a_query(active: Option<&str>, history: &[String]) -> Vec<Group> {
 
         [
             group(imported, &icons::DOWNLOAD, owned(related.imports)),
-            group("Uses it", &icons::FORK, owned(related.used_by)),
-            group("Tests", &icons::FLASK, owned(related.tests)),
+            group("Uses it", &icons::WORKFLOW, owned(related.used_by)),
+            group("Tests", &icons::CHECKLIST, owned(related.tests)),
         ]
     });
 
-    std::iter::once(group("Recent", &CLOCK, recent(active, history)))
+    std::iter::once(group("Recent", &icons::CLOCK, recent(active, history)))
         .chain(related)
         .chain([group("Agent read", &icons::EYE, files_read().map(str::to_owned).collect())])
         .collect()

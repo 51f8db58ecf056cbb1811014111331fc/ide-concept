@@ -1,11 +1,11 @@
 use rune::{Cx, Drag, El, Phase, Tx, col, row, text};
 use rune_kit::{Kit, TextInput};
-use rune_theme_opencode::icons;
 
 use super::page::{PAGE, page};
 use super::sections::sections;
 use crate::app::App;
 use crate::shared::glass;
+use crate::shared::icons;
 use crate::shared::rows::pressable_row;
 use crate::shared::widgets::label;
 
@@ -56,7 +56,7 @@ fn navigation(app: &App, titles: &[&'static str], kit: &Kit) -> El {
     let search = TextInput::new(&app.settings.query)
         .label("Search settings")
         .placeholder("Search settings")
-        .leading_icon(&icons::MAGNIFYING_GLASS)
+        .leading_icon(&icons::SEARCH)
         .width(None)
         .on_edit(|app: &mut App| &mut app.settings.query)
         .build(kit);

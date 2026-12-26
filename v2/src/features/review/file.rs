@@ -1,6 +1,5 @@
 use rune::{El, Tx, col, el, row, text};
 use rune_kit::{ButtonVariant, Kit};
-use rune_theme_opencode::icons;
 
 use super::diff::hunks;
 use super::hunk::{HUNK_MARGIN, changed_hunk};
@@ -9,7 +8,7 @@ use super::toolbar::answer_button;
 use super::{Answer, Review};
 use crate::app::App;
 use crate::project::line_counts;
-use crate::shared::icons::file_icon;
+use crate::shared::icons::{self, file_icon};
 use crate::shared::widgets::{line, muted};
 
 const FILE: &str = "src/todos.ts";
@@ -49,11 +48,11 @@ fn header(review: &Review, kit: &Kit) -> El {
         0 => "Reviewed".to_owned(),
         pending => format!("{pending} of {total} to review"),
     };
-    let undo = answer_button("Undo file", &icons::OUTLINE_UNDO, ButtonVariant::Ghost)
+    let undo = answer_button("Undo file", &icons::UNDO, ButtonVariant::Ghost)
         .on_press(|app: &mut App, _: &mut Tx| app.review.answer_all(Answer::Undone));
-    let keep = answer_button("Keep file", &icons::CHECK_SMALL, ButtonVariant::Neutral)
+    let keep = answer_button("Keep file", &icons::CHECK, ButtonVariant::Neutral)
         .on_press(|app: &mut App, _: &mut Tx| app.review.answer_all(Answer::Kept));
-    let viewed_icon = if review.is_viewed { &icons::CHECK_SMALL } else { &icons::EYE };
+    let viewed_icon = if review.is_viewed { &icons::CHECK } else { &icons::EYE };
     let viewed = answer_button("Viewed", viewed_icon, ButtonVariant::Ghost)
         .pressed(review.is_viewed)
         .on_press(|app: &mut App, _: &mut Tx| app.review.is_viewed = !app.review.is_viewed);

@@ -1,11 +1,11 @@
 use rune::{El, Icon, col, icon, row};
 use rune_kit::Kit;
-use rune_theme_opencode::icons;
 
 use super::heading;
 use crate::app::App;
 use crate::shared::colors::added;
 use crate::shared::eyes::{Mood, eyes};
+use crate::shared::icons;
 use crate::shared::widgets::{SMALL_ICON, card, label, line, muted, tile};
 
 const EYES: f32 = 48.0;
@@ -30,11 +30,8 @@ pub fn welcome(app: &App, kit: &Kit) -> Vec<El> {
 }
 
 fn info(title: &str, hint: &str, is_done: bool, kit: &Kit) -> El {
-    let (image, color): (&'static Icon, _) = if is_done {
-        (&icons::CHECK_SMALL, added(kit))
-    } else {
-        (&icons::CONSOLE, kit.c.icon_muted)
-    };
+    let (image, color): (&'static Icon, _) =
+        if is_done { (&icons::CHECK, added(kit)) } else { (&icons::COMMAND, kit.c.icon_muted) };
 
     row()
         .w_full()

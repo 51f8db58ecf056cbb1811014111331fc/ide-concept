@@ -1,11 +1,11 @@
 use rune::{El, Key, KeyEvent, Tx, row};
 use rune_kit::{Button, ButtonVariant, ControlSize, Kit, Menu, MenuItem, Placement, TextInput};
-use rune_theme_opencode::icons;
 
 use super::results::results;
 use super::target::go_to;
 use super::{OpenMenu, Scope};
 use crate::app::App;
+use crate::shared::icons;
 use crate::shared::widgets::small_icon;
 
 const HEIGHT: f32 = 48.0;
@@ -33,7 +33,7 @@ fn input(app: &App, kit: &Kit) -> El {
         .placeholder(hint)
         .plain()
         .large()
-        .leading_icon(&icons::MAGNIFYING_GLASS)
+        .leading_icon(&icons::SEARCH)
         .width(None)
         .autofocus()
         .on_edit(|app: &mut App| &mut app.search.query)

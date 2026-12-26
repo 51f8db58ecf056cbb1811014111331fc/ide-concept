@@ -1,9 +1,9 @@
 use rune::{El, el, row, text};
 use rune_kit::Kit;
-use rune_theme_opencode::icons;
 
 use super::activity::{Activity, activity_of};
 use crate::shared::colors::{accent, added, modified};
+use crate::shared::icons;
 use crate::shared::widgets::{muted, small_icon};
 
 const COUNT_GAP: f32 = 4.0;

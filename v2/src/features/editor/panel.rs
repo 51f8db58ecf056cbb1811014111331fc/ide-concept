@@ -1,6 +1,5 @@
 use rune::{Cx, El, Icon, Tx, col, el, row, text};
 use rune_kit::{IconButton, IconButtonVariant, Kit};
-use rune_theme_opencode::icons;
 
 use super::breadcrumbs::breadcrumbs;
 use super::code::code_view;
@@ -8,6 +7,7 @@ use super::tabs::file_tabs;
 use super::{CHANGES, Editor};
 use crate::app::App;
 use crate::features::review::diff_view;
+use crate::shared::icons;
 use crate::shared::sizes::PANEL_BAR;
 use crate::shared::widgets::{icon_button, small_divider};
 

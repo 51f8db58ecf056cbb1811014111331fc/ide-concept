@@ -1,11 +1,11 @@
 use rune::{El, Tx, col, el, row, text};
 use rune_kit::{Button, ButtonVariant, Checkbox, ControlSize, Kit, RadioGroup, RadioItem};
-use rune_theme_opencode::icons;
 
 use super::parts::{project_input, section};
 use crate::app::App;
 use crate::features::agents::projects::{Adding, Project};
 use crate::features::agents::{Agents, Item};
+use crate::shared::icons;
 use crate::shared::widgets::{line, muted};
 
 const ROW: f32 = 34.0;
